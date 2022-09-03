@@ -117,10 +117,10 @@ To get the communication between vim and coc.nvim
 
 ## How to get log of coc.nvim?
 
-Enable debug mode for coc in your terminal:
+Enable debug mode for coc.nvim by environment variable:
 
-```
-export NVIM_COC_LOG_LEVEL=debug
+```vim
+let $NVIM_COC_LOG_LEVEL = 'trace'
 ```
 
 Open log file by command:
