@@ -1082,7 +1082,7 @@ If you're using jedi, consider use [coc-jedi](https://github.com/pappasam/coc-je
 
 [coc-python](https://github.com/neoclide/coc-python) can be used as well, but the code is not activaly maintained.
 
-Or configure [[python-language-server](https://github.com/palantir/python-language-server)] like:
+Or configure [[python-language-server](https://github.com/palantir/python-language-server)] like (Note: deprecated for [python-lsp/python-lsp](https://github.com/python-lsp/python-lsp-server) ):
 
 ```jsonc
 // be careful not to condense the hierarchy as it breaks pyls
