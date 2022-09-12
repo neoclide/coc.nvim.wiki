@@ -1,5 +1,20 @@
 Here are some common problems that you may need to understand when working with coc.nvim.
 
+## `<tab>` not working well with copilot.vim
+
+copilot.vim remaps your `<tab>`, it checks `pumvisible` but not `coc#pum#visible`, so it not well with the custom popup menu.
+You can disable the overwrite and define the `<tab>` to meet your need, like:
+
+```vim
+let g:copilot_no_tab_map = v:true
+inoremap <silent><expr> <TAB>
+      \ coc#pum#visible() ? coc#pum#next(1):
+      \ exists('b:_copilot.suggestions') ? copilot#Accept("\<CR>") :
+      \ CheckBackSpace() ? "\<Tab>" :
+      \ coc#refresh()
+```
+use `<C-e>` to cancel the popup menu(if it's not remapped).
+
 ## Unexpected diagnostics when using easymotion.
 
 Use autocmd like:
