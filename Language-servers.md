@@ -669,13 +669,26 @@ Using [Haskell Language Server](https://github.com/haskell/haskell-language-serv
     "command": "haskell-language-server-wrapper",
     "args": ["--lsp"],
     "rootPatterns": ["*.cabal", "stack.yaml", "cabal.project", "package.yaml", "hie.yaml"],
-    "filetypes": ["haskell", "lhaskell"]
+    "filetypes": ["haskell", "lhaskell"],
+    // Settings are optional, here are some example values
+    "settings": {
+      "haskell": {
+        "checkParents": "CheckOnSave",
+        "checkProject": true,
+        "maxCompletions": 40,
+        "formattingProvider": "ormolu",
+        "plugin": {
+          "stan": { "globalOn": true }
+        }
+      }
+    }
   }
 }
 ```
 
 - You may also opt to use `ghcup` to easily install latest `ghc`, `cabal` and `hls` binaries to your `PATH`.
-- Check [HLS README](https://github.com/haskell/haskell-language-server#features) about global cabal configuration to enable documentation on hover.
+- Check [HLS README](https://haskell-language-server.readthedocs.io/en/latest/features.html) about global cabal configuration to enable documentation on hover.
+- Run `haskell-language-server-wrapper generate-default-config` in order to see an example for all configuration and default values.
 
 With this you can avoid building anything from scratch and can start coding Haskell files right away.
 
