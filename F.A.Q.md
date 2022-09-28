@@ -2,7 +2,7 @@ Here are some common problems that you may need to understand when working with 
 
 ## `<tab>` not working well with copilot.vim
 
-copilot.vim remaps your `<tab>`, it checks `pumvisible` but not `coc#pum#visible`, so it not well with the custom popup menu.
+copilot.vim remaps your `<tab>`, it checks `pumvisible` but not `coc#pum#visible`, so it not work well with the custom popup menu.
 You can disable the overwrite and define the `<tab>` to meet your need, like:
 
 ```vim
