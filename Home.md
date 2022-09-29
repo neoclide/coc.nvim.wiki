@@ -41,17 +41,9 @@
 * [Result of complete](https://github.com/neoclide/coc.nvim/wiki/Create-custom-source#result-of-complete)
 * [Optional functions](https://github.com/neoclide/coc.nvim/wiki/Create-custom-source#optional-functions)
 
-## [Environment variables](https://github.com/neoclide/coc.nvim/wiki/Environment-variables)
+## Environment variables
 
-* [Logger](https://github.com/neoclide/coc.nvim/wiki/Environment-variables#logger)
-
-## [F.A.Q](https://github.com/neoclide/coc.nvim/wiki/F.A.Q)
-
-* [Why does the `omni` source require user configuration to work?](https://github.com/neoclide/coc.nvim/wiki/F.A.Q#why-omni-source-requires-user-configuration-to-work)
-* [How could separate `ultisnips` source from COC?](https://github.com/neoclide/coc.nvim/wiki/F.A.Q#how-could-separate-ultisnips-source-from-coc)
-* [Why does `omni` not work even if enabled in configuration?](https://github.com/neoclide/coc.nvim/wiki/F.A.Q#why-omni-doesnt-work-even-if-enabled-in-configuration)
-* [Is it possible to highlight the characters in complete items?](https://github.com/neoclide/coc.nvim/wiki/F.A.Q#is-it-possible-to-highlight-the-characters-in-complete-items)
-* [How to change highlight of diagnostic signs?](https://github.com/neoclide/coc.nvim/wiki/F.A.Q#how-to-change-highlight-of-diagnostic-signs)
+* [Environment variables](https://github.com/neoclide/coc.nvim/wiki/Environment-variables)
 
 ## Similar projects
 
