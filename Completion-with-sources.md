@@ -4,8 +4,8 @@
 * **Completion resolving on completion item change**, asynchronous completion resolve on completion item change and the detail and documentation will be shown in a float window when possible.
 * **Asynchronous and parallel completion request**. Unless using vim sources, your vim will never be blocked.
 * **Incomplete request and cancel request support**, only incomplete completion requests will be triggered on filtering completion items and cancellation requests are sent to servers only when necessary.
-* **Real-time buffer keywords**. Coc will generate buffer keywords on buffer change in the background (with debounce), while some completion engines use a cache which isn't always correct.  Plus, [Locality bonus feature](https://code.visualstudio.com/docs/editor/intellisense#_locality-bonus) from VSCode is enabled by default.
-* **Filter completion items when possible.** When you do a fuzzy filter with completion items, some completion engines will trigger a new completion, but coc.nvim will filter the items when possible, which makes it much faster.
+* **Real-time buffer keywords**, generate buffer keywords on buffer change with only changed lines.  Plus, [Locality bonus feature](https://code.visualstudio.com/docs/editor/intellisense#_locality-bonus) from VSCode is enabled by default.
+* **Filter completion items when possible.** When you do a fuzzy filter with completion items, coc.nvim will filter the items when possible, which makes it much faster.
 
 ## Trigger mode of completion
 
