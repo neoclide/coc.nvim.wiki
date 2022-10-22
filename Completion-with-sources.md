@@ -1,7 +1,7 @@
 ## Highlights of coc.nvim's completion
 
 * **Full LSP completion support**, especially snippet and `additionalTextEdit` feature.
-* **Completion resolving on completion item change**, it does asynchronous completion resolve on completion item change and the detail and documentation will be shown in a float window when possible.
+* **Completion resolving on completion item change**, asynchronous completion resolve on completion item change and the detail and documentation will be shown in a float window when possible.
 * **Asynchronous and parallel completion request**. Unless using vim sources, your vim will never be blocked.
 * **Incomplete request and cancel request support**, only incomplete completion requests will be triggered on filtering completion items and cancellation requests are sent to servers only when necessary.
 * **Real-time buffer keywords**. Coc will generate buffer keywords on buffer change in the background (with debounce), while some completion engines use a cache which isn't always correct.  Plus, [Locality bonus feature](https://code.visualstudio.com/docs/editor/intellisense#_locality-bonus) from VSCode is enabled by default.
