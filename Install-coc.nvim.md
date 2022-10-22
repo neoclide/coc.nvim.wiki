@@ -99,6 +99,14 @@ Use `release` branch:
 NeoBundle 'neoclide/coc.nvim', 'release'
 ```
 
+### Using [Paq](https://github.com/savq/paq-nvim)
+
+Use the `release` branch.
+
+```vim
+{"neoclide/coc.nvim", branch="release"};
+```
+
 ### Using vim8's native package manager
 
 Unzip source code from release branch:
