@@ -23,6 +23,8 @@ There's no function of coc.nvim that can be used as `omnifunc` because it's not 
 
 For features like `textEdit` and `additionalTextEdits`(mostly used by automatic import feature) of LSP to work, you **have to** confirm completion by `coc#pum#confirm()`
 
+Indent by indent keys is blocked during completion to avoid unexpected indent when selecting completion item, to trigger indent, use `coc#pum#confirm()` or `coc#pum#insert()` to finish completion.
+
 ## Use `<cr>` to confirm completion
 
 You have to remap `<cr>` to make it confirms completion.
