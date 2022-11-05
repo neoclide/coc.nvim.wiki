@@ -1275,12 +1275,13 @@ Using [`sql-language-server`](https://github.com/joe-re/sql-language-server)
 ```jsonc
 "languageserver": {
   "sql": {
-    "command": "sql-language-server",
-    "args" : ["up", "--method", "stdio"],
+    "module": "/path/to/node_modules/sql-language-server/dist/bin/cli.js",
+    "args": ["up", "--method", "node-ipc"],
     "filetypes": ["sql", "mysql"]
-    }
+  }
 }
 ```
+The sdtio option is broken by it's `console.log`.
 
 ### Scala
 
