@@ -65,21 +65,14 @@ endfunction
 
 let g:coc_snippet_next = '<tab>'
 ```
-
-And add:
-
-``` jsonc
-  // make vim select first item on completion
-  "suggest.noselect": false
-```
 to your `coc-settings.json`.
 
 Related configurations:
 
 - `suggest.snippetIndicator`: indicator text for snippets shown in completion menu, default to `~`.
 - `suggest.preferCompleteThanJumpPlaceholder`: Should be enabled when you want to use same key for confirm completion and jump placeholder, default `false`.
-- `coc.preferences.snippetStatusText`: Text shown in 'statusline' to indicate snippet session is activated.
-- `coc.preferences.snippetHighlight`: When true, use highlight group 'CocSnippetVisual' to highlight placeholders with same index of current one.
+- `snippet.statusText: Text shown in 'statusline' to indicate snippet session is activated.
+- `snippet.highlight`: When true, use highlight group 'CocSnippetVisual' to highlight placeholders with same index of current one.
 
 ## Using VSCode snippet from extensions
 
