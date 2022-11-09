@@ -55,6 +55,7 @@
   - [Ruby Sorbet](#using-sorbet)
   - [Ruby Steep](#using-steep)
   - [Ruby TypeProf](#using-typeprof)
+  - [Ruby Shopify/ruby-lsp](#using-shopifyruby-lsp)
   - [Rust](#rust)
   - [SQL](#sql)
   - [Scala](#scala)
@@ -1244,6 +1245,32 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
     "command": "typeprof",
     "args": ["--lsp", "--stdio"],
     "filetypes": ["ruby"]
+  }
+}
+```
+
+#### Using [Shopify/ruby-lsp](https://github.com/Shopify/ruby-lsp):
+
+```
+"languageserver": {
+  "ruby-lsp": {
+    "command": "ruby-lsp",
+    "initializationOptions": {
+      "enabledFeatures": [
+        "codeActions",
+        "diagnostics",
+        "documentHighlights",
+        "documentLink",
+        "documentSymbols",
+        "foldingRanges",
+        "formatting",
+        "hover",
+        "inlayHint",
+        "onTypeFormatting",
+        "selectionRanges"
+      ]
+    },
+    "filetypes": ["ruby"],
   }
 }
 ```
