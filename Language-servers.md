@@ -625,7 +625,7 @@ Using [sourcegraph/go-langserver](https://github.com/sourcegraph/go-langserver)
 "languageserver": {
     "godot": {
       "host": "127.0.0.1",
-      "filetypes": ["gd", "gdscript3"],
+      "filetypes": ["gd", "gdscript", "gdscript3"],
       "port": 6008
     }
 }
