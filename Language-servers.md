@@ -557,7 +557,7 @@ Associate F# file extensions with fsharp
 "languageserver": {
   "fsharp": {
     "command": "fsautocomplete",
-    "args": ["--background-service-enabled"],
+    "args": [],
     "filetypes": ["fsharp"],
     "trace.server": "verbose",
     "initalizationOptions": {
