@@ -17,16 +17,16 @@ use `<C-e>` to cancel the popup menu(if it's not remapped).
 
 ## Unexpected diagnostics when using easymotion.
 
-Use autocmd like:
+Use an autocommand like:
 ```vim
 autocmd User EasyMotionPromptBegin :let b:coc_diagnostic_disable = 1
 autocmd User EasyMotionPromptEnd :let b:coc_diagnostic_disable = 0
 ```
 
-## Some highlight groups not work after colorscheme command?
+## Some highlight groups not working after changing colorscheme
 
-Most color scheme clears existing highlights when loaded, make
-sure set your highlights with `ColorScheme` autocmd, like:
+Most colorschemes clear existing highlights when loaded, make
+sure to set your highlights with an autocommand that executes on a `ColorScheme` event:
 ```vim
 autocmd ColorScheme * call Highlight()
 
@@ -35,13 +35,13 @@ function! Highlight() abort
   hi CocSearch ctermfg=12 guifg=#18A3FF
 endfunction
 ```
-And you have to use nested autocmd to make `ColorScheme` autocmd
-fired when using autocmd to change color scheme.
+And you have to use nested autocommand to make your autocommand
+fire when using the `ColorScheme` event:
 ```vim
 autocmd vimenter * ++nested colorscheme gruvbox
 ```
 
-## The selection highlight not looks good.
+## The selection highlight does not look good
 
 `CocMenuSel` is used for highlight select item, the highlight group uses background color from `PmenuSel`. 
 However, many color schemes not considered other highlights inside it. 
@@ -55,9 +55,9 @@ in your vimrc, to survive after color scheme change, use:
 autocmd ColorScheme * hi CocMenuSel ctermbg=237 guibg=#13354A
 ```
 
-## Can't get keywords completion items from other buffer.
+## Can't get keywords completion items from other buffers
 
-The buffer source only provide keywords from buffers meet these conditions:
+The buffer source only provides keywords from buffers that meet these conditions:
 
 * Use `bufloaded()` function to check if a buffer is loaded.
 * The `buftype` option should be empty, check it by `:echo getbufvar(bufnr, "&buftype")`.
@@ -70,7 +70,7 @@ Use `let g:coc_node_path = '/path/to/node'` to make coc.nvim use custom node exe
 
 You can't, there's no such function provided for `omnifunc` option, because vim's omnifunc always block and LSP features like triggerCharacters and incomplete response can't work.
 
-If you want to manually trigger completion add `"suggest.autoTrigger": "none",` to coc-settings.json and bind a trigger key like:
+If you want to manually trigger completion add `"suggest.autoTrigger": "none",` to your `coc-settings.json` and bind a trigger key:
 
 ``` vim
   inoremap <silent><expr> <c-space> coc#refresh()
@@ -81,36 +81,36 @@ Note that some terminals send `<NUL>` when you press `<c-space>`, so you could u
   inoremap <silent><expr> <NUL> coc#refresh()
 ```
 
-## My vim is blocked sometimes.
+## Vim freezes sometimes sometimes.
 
 * Make sure you have `set hidden` in your `.vimrc`.
-* Use `CocActionAsync` instead of `CocAction` in your autocmd, except for `BufWritePre`.
+* Use `CocActionAsync` instead of `CocAction` in your autocommand, except for `BufWritePre`.
 * Use `CocRequestAsync` instead of `CocRequest` when possible.
 
-## Language server doesn't work with unsaved buffer.
+## Language server doesn't work with unsaved buffers
 
-Some language servers don't work when the buffer not saved to disk. This is because they only tested on VSCode which always create file before create buffer.
+Some language servers don't work when the buffer is not saved to disk. This is because they are only tested on VS Code which always creates a file before creating a buffer.
 
-Save the buffer to disk and restart coc.nvim server by `:CocRestart` to make the language server work.
+Save the buffer to disk and restart coc.nvim server using `:CocRestart` to make the language server work.
 
 ## Linting is slow.
 
-By default, coc doesn't show diagnostics in UI when you're in insert mode, 
-add `"diagnostic.refreshOnInsertMode": true` in settings file to enable refresh on insert mode.
+By default, coc doesn't show diagnostics in Vim's UI when you're in insert mode, 
+add `"diagnostic.refreshOnInsertMode": true` in settings file to enable refresh when entering insert mode.
 
-## Sign of diagnostics not shown.
+## Diagnostic signs not shown.
 
-If there are other signs that have higher offset, sign of coc.nvim can't be shown. You can change the offset of coc.nvim's signs by add `"diagnostic.signOffset": 9999999` to your coc-settings.json to make it higher priority. The default value is 1000. You can also change the `signcolumn` option (available with latest neovim) like: `set signcolumn=auto:2`.
+If there are other signs that have a higher offset, the signs that coc.nvim shows won't be visible. You can change the offset of coc.nvim's signs by add `"diagnostic.signOffset": 9999999` to your coc-settings.json to make it higher priority. The default value is 1000. You can also change the `signcolumn` option (available with latest version of Neovim): `set signcolumn=auto:2`.
 
-## No completion triggered after type trigger character sometimes.
+## Sometimes no completion triggered after trigger character is typed.
 
-Some language servers can be slow for receiving document change before trigger completion. You can change the wait time for language server to finish the document change process before completion by changing `suggest.triggerCompletionWait` in your `coc-settings.json`, it's default to `50` in milliseconds.
+It takes a little bit of time for language servers to detect that you have modified a file and display the appropriate completions. You can change the wait time for language server to finish the document change process before completion by setting `suggest.triggerCompletionWait` in your `coc-settings.json`, its default value is `50`(milliseconds).
 
-## My key-mapping is not working.
+## My keymap is not working.
 
-Some plugins like [Ultisnips](https://github.com/SirVer/ultisnips) and [vim-closer](https://github.com/rstacruz/vim-closer) would remap your `<tab>` or `<cr>` without configuration. You can check out your key-mapping by command like `:verbose imap <tab>`.
+Some plugins like [Ultisnips](https://github.com/SirVer/ultisnips) and [vim-closer](https://github.com/rstacruz/vim-closer) remap `<tab>` or `<cr>`. You can diagnose keyamp related issues using `:verbose imap <tab>`.
 
-## How could I profile vim.
+## How can I profile vim?
 
 * Enter these commands:
   ``` vim
@@ -119,16 +119,16 @@ Some plugins like [Ultisnips](https://github.com/SirVer/ultisnips) and [vim-clos
   :profile file *
   ```
 * Make issue happen.
-* Run command `:profile stop` (neovim only).
+* Run command `:profile stop` (Neovim only).
 * Exit vim, and open the newly generated profile.log file in your current directory.
 
-## How could I profile coc.nvim.
+## How can I profile coc.nvim?
 
-To get the communication between vim and coc.nvim
+To get the communication between Vim and coc.nvim
 
 * Add `let g:node_client_debug = 1` in your vimrc.
-* Restart vim and make issue happen.
-* Use command `:call coc#client#open_log()` to open log file, or use `:echo $NODE_CLIENT_LOG_FILE` to get file path of log.
+* Restart Vim and make an issue happen.
+* Use `:call coc#client#open_log()` to open a log file, or use `:echo $NODE_CLIENT_LOG_FILE` to get file path of log.
 
 ## How to get log of coc.nvim?
 
@@ -143,7 +143,7 @@ Open log file by command:
 :CocOpenLog
 ```
 
-## How to show documentation of symbol under cursor, also known as cursor hover?
+## How to show documentation of symbol under cursor(cursor hover)?
 
 This is done by the `doHover` action. Configure a mapping like, e.g.:
 
@@ -151,9 +151,9 @@ This is done by the `doHover` action. Configure a mapping like, e.g.:
 nnoremap <silent> <leader>h :call CocActionAsync('doHover')<cr>
 ```
 
-## Cursor disappeared after exit CocList
+## Cursor disappears after exiting CocList
 
-Possible bug with `guicursor` option on your terminal, you can disable transparent cursor by 
+Possible bug with the `guicursor` option in your terminal, you can disable transparent cursor by 
 ```vim
 let g:coc_disable_transparent_cursor = 1
 ```
@@ -163,7 +163,7 @@ in your .vimrc.
 
 It's expected since the float windows/popups are absolutely positioned.
 
-## How could I disable floating window?
+## How can I disable floating windows?
 
 * For documentation of completion, use `"suggest.floatEnable": false` in settings.json.
 * For diagnostic messages, use `"diagnostic.messageTarget": "echo"` in settings.json.
@@ -184,4 +184,4 @@ Checkout `:h coc#float#has_scroll()`
 
 ## How to open link in float window?
 
-Focus the window by `<C-w>w` if it's focusable on neovim and invoke `:call CocAction('openlink')`
+Focus the window by `<C-w>w` if it's focusable on Neovim and invoke `:call CocAction('openlink')`
