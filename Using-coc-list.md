@@ -1,6 +1,6 @@
 Coc list was created to make working with lists of things easier and more convenient, ex: locations and extensions.
 
-Coc list is inspired by [denite.nvim](https://github.com/Shougo/denite.nvim) and its faster.
+Coc list is inspired by [denite.nvim](https://github.com/Shougo/denite.nvim) and it's faster.
 
 ## List features
 
