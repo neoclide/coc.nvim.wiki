@@ -27,7 +27,7 @@ Indent by indent keys is blocked during completion to avoid unexpected indent wh
 
 ## Use `<cr>` to confirm completion
 
-You have to remap `<cr>` to make it confirms completion.
+You have to remap `<cr>` to make it confirm completion.
 
 ``` vim
 inoremap <expr> <cr> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
