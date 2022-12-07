@@ -58,7 +58,7 @@ inoremap <silent><expr> <cr> coc#pum#visible() && coc#pum#info()['index'] != -1 
 You can make use of `coc#refresh()` to trigger completion like this:
 
 ``` vim
-" use <tab> for trigger completion and navigate to the next complete item
+" use <tab> to trigger completion and navigate to the next complete item
 function! CheckBackspace() abort
   let col = col('.') - 1
   return !col || getline('.')[col - 1]  =~# '\s'
@@ -70,10 +70,10 @@ inoremap <silent><expr> <Tab>
       \ coc#refresh()
 ```
 
-**Note:** the `<tab>` could be remapped by another plugin, use `:verbose imap <tab>` to check if it's mapped as expected.
+**Note:** `<tab>` could be remapped by another plugin, use `:verbose imap <tab>` to check if it's mapped as expected.
 
 ``` vim
-" use <c-space>for trigger completion
+" use <c-space> for trigger completion
 inoremap <silent><expr> <c-space> coc#refresh()
 " Use <C-@> on vim
 inoremap <silent><expr> <c-@> coc#refresh()
