@@ -2,7 +2,7 @@ With the multiple cursors feature, you can change many places of the current doc
 
 Multiple cursors are actually multiple text ranges.
 
-The ranges are highlighted by `CocCursorRange` highlight group (linked to `Search` by default). To override the highlight, use command like:
+The ranges are highlighted by `CocCursorRange` highlight group (linked to `Search` by default). To override the highlight, put this:
 
 ``` vim
 hi CocCursorRange guibg=#b16286 guifg=#ebdbb2
@@ -11,14 +11,14 @@ in your `.vimrc`
 
 ## Start multiple cursors session
 
-There're some key-mappings for start multiple cursors:
+There are keymaps to start a multicursor session:
 
 * `<Plug>(coc-cursors-position)` add current character range to cursors.
 * `<Plug>(coc-cursors-word)` add current word range to cursors.
 * `<Plug>(coc-cursors-range)` add current visual selected range to cursors.
 * `<Plug>(coc-cursors-operator)` use operator for add range to cursors.
 
-You can cancel the range under cursor by trigger one of those key-mappings.
+You can cancel the range under the cursor by triggering one of those keymaps.
 
 Example usage:
 
@@ -37,7 +37,7 @@ nmap <silent> <C-d> <Plug>(coc-cursors-word)*
 xmap <silent> <C-d> y/\V<C-r>=escape(@",'/\')<CR><CR>gN<Plug>(coc-cursors-range)gn
 ```
 
-Or more VSCode like behavior:
+Or more VS Code like behavior:
 
 ``` viml
 nmap <expr> <silent> <C-d> <SID>select_current_word()
@@ -49,7 +49,7 @@ function! s:select_current_word()
 endfunc
 ```
 
-Or use internal command API to add ranges, like:
+Or use an internal command API to add ranges, like:
 ``` typescript
 import {commands} from 'coc.nvim'
 // hlRanges is a list of LSP Range
@@ -64,13 +64,13 @@ call CocAction('runCommand', 'editor.action.addRanges', hlRanges)
 
 One common task is to rename the variable name under cursor.
 
-Use command `:CocCommand document.renameCurrentWord` to start cursors session with ranges contain current word.
+Use command `:CocCommand document.renameCurrentWord` to start a multicursor session with ranges containing the current word.
 
 **Note:** the word ranges are extracted from language server when possible, when language server not available, strict match of words in current buffer is used.
 
 ## Make changes for cursors
 
-When cursors session is activated, you can change one placeholder to reflect changes for all cursor ranges.
+When a multicursor session is activated, you can change one placeholder to reflect changes for all cursor ranges.
 
 * You can change the text any way you want to, like normal command or insert text.
 * You can change around the text by command like `ysiw"` (with `tpope/vim-surround` installed).
