@@ -86,4 +86,4 @@ Open a file with a snippet related filetype, like `foo.js` as `javascript` and t
 
 <img width="724" alt="snippet appearing in completion menu" src="https://user-images.githubusercontent.com/251450/46127038-edadb280-c261-11e8-8e94-957b6d62c9a9.png">
 
-**Tip** VS Code snippets extension can also be installed by using plugin managers
+**Tip**: VS Code snippets extension can also be installed by using plugin managers
