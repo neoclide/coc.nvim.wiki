@@ -1,4 +1,4 @@
-## Use built-in function
+## Use a built-in function
 
 ### Coc status (Typescript version and reported issues)
 Add section `%{coc#status()}` to your `statusline` option.
@@ -12,7 +12,7 @@ To update its value automatically (updated on `CursorHold`), you need to set `"c
 
 Alternatively, if you want to handle the updates manually, you can call `CocAction("getCurrentFunctionSymbol")`, which will return the symbol name and update the `b:coc_current_function` variable.
 
-## Use manual function
+## Use a manual function
 
 You can use `b:coc_diagnostic_info` and `g:coc_status` to build your own status function, like:
 
