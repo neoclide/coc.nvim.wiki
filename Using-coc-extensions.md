@@ -1,14 +1,14 @@
 ### Why are coc extensions needed?
 
-The main reason for having extensions is to achieve better user experience. Some language servers provided by the community do not behave as well as VSCode extensions. Coc extensions can be forked from VSCode extensions and should provide similar or better user experience.
+The main reason for having extensions is to achieve better user experience. Some language servers provided by the community are less straightforward and easy to use as VS Code extensions. Coc extensions can be forked from VS Code extensions and should provide similar or better user experience.
 
 Compared to configured language servers, extensions allow more features.
 
-* Extensions can contribute properties to the schema `coc-settings.json`, like in VSCode you can write the configuration with completion and validation support when you have `coc-json` installed.
+* Extensions can contribute properties to the schema `coc-settings.json`, like in VS Code you can write the configuration with completion and validation support when you have `coc-json` installed.
 
   <img width="561" alt="Screen Shot 2019-06-26 at 3 22 05 PM" src="https://user-images.githubusercontent.com/251450/60159618-32cd3800-9826-11e9-886e-b51fe07bf988.png">
 
-* Extensions can contribute commands (like VSCode), you can use the coc commands in different ways:
+* Extensions can contribute commands (like VS Code), you can use the coc commands in different ways:
   * Use the command `:CocList commands` to open the command list and choose one you need.
 
       <img width="476" alt="screen shot 2018-09-07 at 4 53 12 pm" src="https://user-images.githubusercontent.com/251450/45209334-4d4a1b00-b2bf-11e8-94e0-0c2b981a71f5.png">
@@ -25,11 +25,11 @@ Compared to configured language servers, extensions allow more features.
 
 For a deeper dive into the purpose and implementation of coc extensions, please see [How to write a coc.nvim extension](https://samroeca.com/coc-plugin.html#writing-an-extension).
 
-## Differences between coc extensions and VSCode extensions
+## Differences between coc extensions and VS Code extensions
 
-* Coc extensions use [coc.nvim](https://www.npmjs.org/package/coc.nvim) as a dependency instead of [VSCode](https://www.npmjs.com/package/vscode)
-* Coc extensions support language server features by using the API from coc.nvim instead of [vscode-languageclient](https://www.npmjs.com/package/vscode-languageclient) which can only be used with VSCode.
-* Coc extensions support some features of VSCode extensions:
+* Coc extensions use [coc.nvim](https://www.npmjs.org/package/coc.nvim) as a dependency instead of [VS Code](https://www.npmjs.com/package/vscode)
+* Coc extensions support language server features by using the API from coc.nvim instead of [vscode-languageclient](https://www.npmjs.com/package/vscode-languageclient) which can only be used with VS Code.
+* Coc extensions support some features of VS Code extensions:
   * `activate` and `deactivate` api.
   * `activationEvents` in package.json.
   * Configuration support: `contributes.configuration` in package.json.
@@ -74,7 +74,7 @@ Using `:CocInstall`:
 
 One or more extension names can be provided.
 
-**Note:** VSCode extensions can't be used by coc.nvim for now. 
+**Note:** VS Code extensions can't be used by coc.nvim for now. 
 
 Extensions will be loaded and activated after the install succeeds.
 
