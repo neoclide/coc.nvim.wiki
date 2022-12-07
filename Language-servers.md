@@ -69,20 +69,20 @@
 
 ## Supported features
 
-Check out the official specification at https://microsoft.github.io/language-server-protocol/specifications/specification-3-16/.
+Check out the [official LSP specification](https://microsoft.github.io/language-server-protocol/specifications/specification-3-16/).
 
 **Note:** different servers can have different capabilities.
 
 ## Register custom language servers
 
-User defined language servers are configured in the `languageserver` field of the [configuration file](https://github.com/neoclide/coc.nvim/wiki/Using-the-configuration-file). Checkout `:h coc-config-languageserver`
-for common settings of language server configuration.
+User defined language servers are configured in the `languageserver` field of the [configuration file](https://github.com/neoclide/coc.nvim/wiki/Using-the-configuration-file). See `:h coc-config-languageserver`
+for common language server configuration settings.
 
-There are three types of language servers: `module`, `executable` and `socket`.
+There are three types of language servers: `module`, `executable`, and `socket`.
 
-- `module` type language servers are run by nodejs and using node IPC for connection.
+- `module` type language servers are run by node.js and using node IPC for connection.
 - `executable` type language servers are spawned with an executable command while using stdio for connection.
-- `socket` language servers are started in a separated process, normally used for debugging purpose.
+- `socket` language servers are started in a separate process, normally used for debugging purposes.
 
 Different language server types have different configuration schema.
 
@@ -327,7 +327,7 @@ Using [`crystalline`](https://github.com/elbywan/crystalline). Follow the instru
 ```
 Make sure you have `crystalline` available in your PATH
 
-### Css/Less/Sass
+### CSS/Less/Sass
 
 Use [coc-css](https://github.com/neoclide/coc-css) is recommended.
 
