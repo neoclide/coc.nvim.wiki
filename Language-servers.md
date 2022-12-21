@@ -47,6 +47,7 @@
   - [PHP](#php)
   - [PureScript](#purescript)
   - [Python](#python)
+  - [Python ruff-lsp](#using-ruff-lsp)
   - [R](#r)
   - [Racket](#racket)
   - [Robot Framework](#robot-framework)
@@ -1114,6 +1115,18 @@ Or configure [[python-language-server](https://github.com/palantir/python-langua
 }
 ```
 
+#### Using [ruff-lsp](https://github.com/charliermarsh/ruff-lsp):
+
+- Install [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
+
+```jsonc
+"languageserver": {
+  "ruff-lsp": {
+    "command": "ruff-lsp",
+    "filetypes": ["python"]
+  }
+}
+```
 ### R
 
 First install language server from `R`:
