@@ -81,7 +81,7 @@ Note that some terminals send `<NUL>` when you press `<c-space>`, so you could u
   inoremap <silent><expr> <NUL> coc#refresh()
 ```
 
-## Vim freezes sometimes sometimes.
+## Vim freezes sometimes.
 
 * Make sure you have `set hidden` in your `.vimrc`.
 * Use `CocActionAsync` instead of `CocAction` in your autocommand, except for `BufWritePre`.
