@@ -6,7 +6,6 @@ Coc.nvim is mostly written in TypeScript and runs on Node.js.
 * `node` >= `14.14`
 
 Install [Node.js](https://nodejs.org/)
-```
 
 **Note:** coc.nvim finds `node` by calling `executable('node')` from within vim. Check out
 `:h g:coc_node_path` to customize node path.
