@@ -1229,7 +1229,7 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
 "languageserver": {
   "sorbet": {
     "command": "srb",
-    "args": ["tc", "--typed", "true", "--enable-all-experimental-lsp-features", "--lsp", "--disable-watchman", "--dir", "."],
+    "args": ["tc", "--typed", "true", "--enable-all-experimental-lsp-features", "--lsp", "--disable-watchman"],
     "filetypes": ["ruby"],
     "rootPatterns": ["sorbet/config"],
     "initializationOptions": {},
