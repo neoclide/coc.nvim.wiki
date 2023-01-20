@@ -2,7 +2,12 @@
 
 * [Requirements](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#requirements)
 * [Add coc.nvim to your vim's runtimepath](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#add-cocnvim-to-vims-runtimepath)
+* [Check service state](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#check-service-state)
+* [Install extensions for programming languages you use daily](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#install-extensions-for-programming-languages-you-use-daily)
+* [Add Some Configuration](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#add-some-configuration)
+* [Install watchman for file watching](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#install-watchman-for-file-watching)
 * [Automation script](https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim#automation-script)
+
 
 ## [Completion with sources](https://github.com/neoclide/coc.nvim/wiki/Completion-with-sources)
 
