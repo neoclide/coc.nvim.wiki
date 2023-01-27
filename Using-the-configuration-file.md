@@ -14,13 +14,6 @@ To get correct comment highlighting, you can install [vim-jsonc](https://github.
 ```
 to your `.vimrc` or `init.vim`.
 
-You can also use modeline to set filetype as jsonc. Add:
-
-``` vim
-// vim: filetype=jsonc
-```
-
-to the start or end of `coc-settings.json`. See [`:h modeline`](https://vimhelp.org/options.txt.html#modeline) for more information.
 
 ## Opening the configuration file
 
@@ -45,11 +38,15 @@ call SetupCommandAbbrs('C', 'CocConfig')
 
 ## Configuration file resolve
 
-To enable intellisense for `coc-settings.json`, install the json language extension [coc-json](https://github.com/neoclide/coc-json) with:
+To enable intellisense for `coc-settings.json`, install the json language extension [coc-json](https://github.com/neoclide/coc-json) by:
 ```
 :CocInstall coc-json
 ```
 In your vim.
+
+## Built in configurtions
+
+Checkout `:h coc-config` for all built in configurations.
 
 ## Extension configuration
 
