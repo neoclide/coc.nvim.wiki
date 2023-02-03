@@ -240,6 +240,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-lightbulb](https://github.com/xiyaowong/coc-lightbulb-)** Code action 💡 for coc.nvim
 * **[coc-lsp-wl](https://github.com/voldikss/coc-lsp-wl)** for `wolfram mathematica`, fork of [vscode-lsp-wl](https://github.com/kenkangxgwe/vscode-lsp-wl).
 * **[coc-ltex](https://valentjn.github.io/ltex/vscode-ltex/installation-usage-coc-ltex.html)** grammar/spell checker
+* **[coc-lua](https://github.com/josa42/coc-lua)** for [`lua`](https://www.lua.org/).
 * **[coc-markdownlint](https://github.com/fannheyward/coc-markdownlint)** for markdown linting
 * **[coc-markdown-preview-enhanced](https://github.com/weirongxu/coc-markdown-preview-enhanced)** [Markdown Preview Enhanced](https://shd101wyy.github.io/markdown-preview-enhanced/) for coc.nvim
 * **[coc-markmap](https://github.com/gera2ld/coc-markmap)** [markdown + mindmap](https://markmap.js.org/) for coc.nvim
