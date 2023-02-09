@@ -1264,7 +1264,7 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
 
 #### Using [Shopify/ruby-lsp](https://github.com/Shopify/ruby-lsp):
 
-```
+```json
 "languageserver": {
   "ruby-lsp": {
     "command": "ruby-lsp",
@@ -1283,7 +1283,7 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
         "selectionRanges"
       ]
     },
-    "filetypes": ["ruby"],
+    "filetypes": ["ruby"]
   }
 }
 ```
