@@ -97,6 +97,13 @@ Use the `release` branch.
 {"neoclide/coc.nvim", branch="release"};
 ```
 
+### Using [pathogen.vim](https://github.com/tpope/vim-pathogen)
+
+```sh
+cd ~/.vim/bundle
+git clone -b release https://github.com/neoclide/coc.nvim
+```
+
 ### Using vim8's native package manager
 
 Unzip source code from release branch:
