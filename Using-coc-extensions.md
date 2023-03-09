@@ -186,6 +186,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 
 * **[coc-angular](https://github.com/iamcco/coc-angular)** for `angular`.
 * **[coc-ansible](https://github.com/yaegassy/coc-ansible)** for `yaml.ansible`, use [ansible-language-server](https://github.com/ansible/ansible-language-server) (scoped packages: `@yaegassy/coc-ansible`)
+* **[coc-astro](https://github.com/yaegassy/coc-astro)** for `astro`, use [@astrojs/language-server](https://www.npmjs.com/package/@astrojs/language-server). (scoped packages: `@yaegassy/coc-astro`)
 * **[coc-blade](https://github.com/yaegassy/coc-blade)** for `blade`, laravel blade templates extension. Provides "formatter", "linter", "completion" and more...
 * **[coc-browser](https://github.com/voldikss/coc-browser)** for browser words completion
 * **[coc-calc](https://github.com/weirongxu/coc-calc)** expression calculation extension
