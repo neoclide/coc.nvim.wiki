@@ -25,6 +25,7 @@
   - [Flow](#flow)
   - [Fortran](#fortran)
   - [FSharp](#fsharp)
+  - [Gleam](#gleam)
   - [Go](#go)
   - [Godot](#godot)
   - [GraphQL](#graphql)
@@ -581,6 +582,22 @@ Associate F# file extensions with fsharp
       "FSharp.SimplifyNameAnalyzer": false,
       "FSharp.ResolveNamespaces": true,
       "FSharp.EnableReferenceCodeLens": true
+    }
+  }
+}
+```
+
+### Gleam
+
+Using the [builtin language server](https://gleam.run/news/v0.21-introducing-the-gleam-language-server/)
+
+```
+{
+  "languageserver": {
+    "gleam": {
+      "command": "gleam",
+      "args": ["lsp"],
+      "filetypes": ["gleam"]
     }
   }
 }
