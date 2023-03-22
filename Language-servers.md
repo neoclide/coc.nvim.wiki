@@ -1051,99 +1051,11 @@ Using [purescript-language-server](https://github.com/nwolverson/purescript-lang
 
 Use one of them below:
 
-If you're using python3, consider use [coc-pyright](https://github.com/fannheyward/coc-pyright).
+- [coc-pyright](https://github.com/fannheyward/coc-pyright) for [Pyright](https://github.com/microsoft/pyright)
+- [coc-pylsp](https://github.com/yaegassy/coc-pylsp) for [python-lsp-server](https://github.com/python-lsp/python-lsp-server)
+- [coc-jedi](https://github.com/pappasam/coc-jedi) for [jedi-language-server](https://github.com/pappasam/jedi-language-server)
+- [coc-ruff](https://github.com/yaegassy/coc-ruff) for [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
 
-If you're using jedi, consider use [coc-jedi](https://github.com/pappasam/coc-jedi).
-
-[coc-python](https://github.com/neoclide/coc-python) can be used as well, but the code is not activaly maintained.
-
-Or configure [[python-language-server](https://github.com/palantir/python-language-server)] like (Note: deprecated for [python-lsp/python-lsp](https://github.com/python-lsp/python-lsp-server) ):
-
-```jsonc
-// be careful not to condense the hierarchy as it breaks pyls
-"languageserver": {
-  "python": {
-    "command": "python",
-    "args": [
-      "-mpyls",
-      "-vv",
-      "--log-file",
-      "/tmp/lsp_python.log"
-    ],
-    "trace.server": "verbose",
-    "filetypes": [
-      "python"
-    ],
-    "settings": {
-      "pyls": {
-        "enable": true,
-        "trace": {
-          "server": "verbose"
-        },
-        "commandPath": "",
-        "configurationSources": [
-          "pycodestyle"
-        ],
-        "plugins": {
-          "jedi_completion": {
-            "enabled": true
-          },
-          "jedi_hover": {
-            "enabled": true
-          },
-          "jedi_references": {
-            "enabled": true
-          },
-          "jedi_signature_help": {
-            "enabled": true
-          },
-          "jedi_symbols": {
-            "enabled": true,
-            "all_scopes": true
-          },
-          "mccabe": {
-            "enabled": true,
-            "threshold": 15
-          },
-          "preload": {
-            "enabled": true
-          },
-          "pycodestyle": {
-            "enabled": true
-          },
-          "pydocstyle": {
-            "enabled": false,
-            "match": "(?!test_).*\\.py",
-            "matchDir": "[^\\.].*"
-          },
-          "pyflakes": {
-            "enabled": true
-          },
-          "rope_completion": {
-            "enabled": true
-          },
-          "yapf": {
-            "enabled": true
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-#### Using [ruff-lsp](https://github.com/charliermarsh/ruff-lsp):
-
-- Install [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
-
-```jsonc
-"languageserver": {
-  "ruff-lsp": {
-    "command": "ruff-lsp",
-    "filetypes": ["python"]
-  }
-}
-```
 ### R
 
 First install language server from `R`:
