@@ -48,7 +48,6 @@
   - [PHP](#php)
   - [PureScript](#purescript)
   - [Python](#python)
-  - [Python ruff-lsp](#using-ruff-lsp)
   - [R](#r)
   - [Racket](#racket)
   - [Robot Framework](#robot-framework)
