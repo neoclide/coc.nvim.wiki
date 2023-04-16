@@ -165,7 +165,7 @@ It's expected since the float windows/popups are absolutely positioned.
 
 ## How can I disable floating windows?
 
-* For documentation of completion, use `"suggest.floatEnable": false` in settings.json.
+* For documentation of completion, use `"suggest.enableFloat": false` in settings.json.
 * For diagnostic messages, use `"diagnostic.messageTarget": "echo"` in settings.json.
 * For signature help, use `"signature.target": "echo"` in settings.json.
 * For documentation on hover, use `"hover.target": "echo"` in settings.json.
