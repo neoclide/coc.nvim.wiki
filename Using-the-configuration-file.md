@@ -8,7 +8,7 @@ It's json that supports comments, like:
 }
 ```
 
-To get correct comment highlighting, you can install [vim-jsonc](https://github.com/kevinoid/vim-jsonc) (which has built-in support for coc-settings.json), or even simply add:
+To get correct comment highlighting, make sure you use a recent Vim (8.2.3117 or later) or NeoVim (0.6.0 or later) version. Alternatively you can install [vim-jsonc](https://github.com/kevinoid/vim-jsonc) (which has built-in support for coc-settings.json), or even simply add:
 ``` vim
   autocmd FileType json syntax match Comment +\/\/.\+$+
 ```
