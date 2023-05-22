@@ -29,6 +29,10 @@ endfunction
 call SetupCommandAbbrs('C', 'CocConfig')
 ```
 
+## Variables reference
+
+Similar to vscode: [Variables Reference](https://code.visualstudio.com/docs/editor/variables-reference#_predefined-variables)
+
 ## Why use JSON?
 
 * LSP uses JSON for language server configuration.
