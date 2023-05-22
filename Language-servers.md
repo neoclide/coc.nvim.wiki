@@ -561,7 +561,7 @@ Associate F# file extensions with fsharp
     "args": [],
     "filetypes": ["fsharp"],
     "trace.server": "verbose",
-    "initalizationOptions": {
+    "initializationOptions": {
       "AutomaticWorkspaceInit": true
     },
     "settings": {
