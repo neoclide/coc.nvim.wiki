@@ -63,6 +63,7 @@
   - [Solidity](#solidity)
   - [SystemVerilog](#systemverilog)
   - [Terraform](#terraform)
+  - [Typst](#typst)
   - [Vala](#vala)
   - [Vue](#vue)
   - [Zig](#zig)
@@ -1329,6 +1330,19 @@ Using [`terraform-ls`](https://github.com/hashicorp/terraform-ls).
     "args": ["serve"],
     "filetypes": ["terraform", "tf"],
     "initializationOptions": {}
+  }
+}
+```
+
+### Typst
+
+Using [`typst-lsp`](https://github.com/nvarner/typst-lsp).
+
+```
+"languageserver": {
+  "typst": {
+    "command": "typst-lsp",
+    "filetypes": ["typst"]
   }
 }
 ```
