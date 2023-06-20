@@ -64,6 +64,7 @@
   - [SystemVerilog](#systemverilog)
   - [Terraform](#terraform)
   - [Typst](#typst)
+  - [V](#v)
   - [Vala](#vala)
   - [Vue](#vue)
   - [Zig](#zig)
@@ -1343,6 +1344,21 @@ Using [`typst-lsp`](https://github.com/nvarner/typst-lsp).
   "typst": {
     "command": "typst-lsp",
     "filetypes": ["typst"]
+  }
+}
+```
+
+### V
+
+Using [`vls`](https://github.com/vlang/vls). `v ls --install` to install it.
+
+```jsonc
+"languageserver": {
+  "vlang": {
+    "command": "v",
+    "args": ["ls"],
+    "rootPatterns": ["v.mod", ".git"],
+    "filetypes": ["v", "vlang"],
   }
 }
 ```
