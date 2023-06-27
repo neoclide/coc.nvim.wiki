@@ -907,6 +907,18 @@ Using [`nimlsp`](https://github.com/PMunch/nimlsp). Follow the instructions in t
 
 ### Nix
 
+Using [nixd](https://github.com/nix-community/nixd)
+
+```jsonc
+"languageserver": {
+  "nixd": {
+    "command": "nixd",
+    "rootPatterns": [".nixd.json"],
+    "filetypes": ["nix"]
+  }
+}
+```
+
 Using [rnix-lsp](https://github.com/nix-community/rnix-lsp)
 
 ```jsonc
