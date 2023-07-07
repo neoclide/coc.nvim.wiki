@@ -53,6 +53,7 @@
   - [Robot Framework](#robot-framework)
   - [Rome](#rome)
   - [Ruby](#ruby)
+  - [Ruby RuboCop](#using-rubocop)
   - [Ruby Sorbet](#using-sorbet)
   - [Ruby Steep](#using-steep)
   - [Ruby TypeProf](#using-typeprof)
@@ -1164,6 +1165,18 @@ Using the [racket-langserver](https://github.com/jeapostrophe/racket-langserver)
 Using [coc-solargraph](https://github.com/neoclide/coc-solargraph)
 
 Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `solargraph.commandPath` to configure executable path of solargraph.
+
+#### Using [RuboCop](https://rubocop.org):
+
+```json
+"languageserver": {
+  "rubocop": {
+    "command": "rubocop",
+    "args": ["--lsp"],
+    "filetypes": ["ruby"]
+  }
+}
+```
 
 #### Using [Sorbet](https://sorbet.org):
 
