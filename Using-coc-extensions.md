@@ -247,6 +247,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-markdown-preview-enhanced](https://github.com/weirongxu/coc-markdown-preview-enhanced)** [Markdown Preview Enhanced](https://shd101wyy.github.io/markdown-preview-enhanced/) for coc.nvim
 * **[coc-markmap](https://github.com/gera2ld/coc-markmap)** [markdown + mindmap](https://markmap.js.org/) for coc.nvim
 * **[coc-metals](https://github.com/scalameta/coc-metals)** for Scala using [`Metals`](http://scalameta.org/metals/)
+* **[coc-mypy](https://github.com/yaegassy/coc-mypy)** for `python`, [microsoft/vscode-mypy](https://github.com/microsoft/vscode-mypy)'s langauge server extension. (scoped packages: `@yaegassy/coc-mypy`)
 * **[coc-nav](https://github.com/yuki-yano/coc-nav)** Provides the context of the cursor position.
 * **[coc-nginx](https://github.com/yaegassy/coc-nginx)** for `nginx`, use [nginx-language-server](https://github.com/pappasam/nginx-language-server) and [nginxfmt](https://pypi.org/project/nginxfmt/) (scoped packages: `@yaegassy/coc-nginx`)
 * **[coc-omnisharp](https://github.com/yatli/coc-omnisharp)** for `csharp` and `visualbasic`.
