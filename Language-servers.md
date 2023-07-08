@@ -776,7 +776,7 @@ Install [coc-julia](https://github.com/fannheyward/coc-julia), or register the s
   "julia": {
     "command": "/usr/bin/julia",
     "args" : ["--startup-file=no", "--history-file=no", "-e",
-    "using LanguageServer;\n       using Pkg;\n       import StaticLint;\n       import SymbolServer;\n       env_path = dirname(Pkg.Types.Context().env.project_file);\n       debug = false;\n       server = LanguageServer.LanguageServerInstance(stdin, stdout, debug, env_path, \"\");\n       server.runlinter = true;\n       run(server);" ],
+    "using LanguageServer;\n       using Pkg;\n       import StaticLint;\n       import SymbolServer;\n       env_path = dirname(Pkg.Types.Context().env.project_file);\n       server = LanguageServer.LanguageServerInstance(stdin, stdout, env_path, \"\");\n       server.runlinter = true;\n       run(server);" ],
     "filetypes": ["julia"]
   }
 }
