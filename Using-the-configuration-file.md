@@ -48,7 +48,7 @@ To enable intellisense for `coc-settings.json`, install the json language extens
 ```
 In your vim.
 
-## Built in configurtions
+## Built in configurations
 
 Checkout `:h coc-config` for all built in configurations.
 
