@@ -238,6 +238,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-json](https://github.com/neoclide/coc-json)** for `json`.
 * **[coc-julia](https://github.com/fannheyward/coc-julia)** for [`julia`](https://julialang.org/).
 * **[coc-just-complete](https://github.com/voldikss/coc-just-complete)** Press `_` to trigger buffer source completion.
+* **[coc-laravel](https://github.com/yaegassy/coc-laravel)** for laravel of `php`. (scoped packages: `@yaegassy/coc-laravel`)
 * **[coc-lists](https://github.com/neoclide/coc-lists)** provides some basic lists like fzf.vim.
 * **[coc-lightbulb](https://github.com/xiyaowong/coc-lightbulb-)** Code action 💡 for coc.nvim
 * **[coc-lsp-wl](https://github.com/voldikss/coc-lsp-wl)** for `wolfram mathematica`, fork of [vscode-lsp-wl](https://github.com/kenkangxgwe/vscode-lsp-wl).
