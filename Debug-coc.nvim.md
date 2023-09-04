@@ -3,13 +3,11 @@ see https://github.com/neoclide/coc.nvim/wiki/Debug-language-server first.
 
 ## Build source code
 
-First, install [yarn](https://yarnpkg.com/) to your global `$PATH`
-
 After cloning the repo, make sure you're using the `master` branch of coc.nvim, then install dependencies
 and build source code:
 
 ```
-yarn install
+npm ci
 ```
 
 The JavaScript bundle will exist in the `build` folder.
