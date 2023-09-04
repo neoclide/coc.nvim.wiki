@@ -3,18 +3,12 @@ Coc.nvim is mostly written in TypeScript and runs on Node.js.
 ## Requirements
 
 * `neovim` >= `0.4.0` or `vim` >= `8.1.1719 ` (run `:version` or `vim --version` to find your Vim version)
-* `node` >= `14.14`
+* `node` >= `16.18`
 
 Install [Node.js](https://nodejs.org/)
 
 **Note:** coc.nvim finds `node` by calling `executable('node')` from within vim. Check out
 `:h g:coc_node_path` to customize node path.
-
-Install [Yarn](https://yarnpkg.com/) — required when building from source.
-
-```sh
-curl --compressed -o- -L https://yarnpkg.com/install.sh | bash
-```
 
 **Note**: NixOS users must follow these steps:
 
@@ -34,7 +28,7 @@ Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Build from source:
 
 ``` vim
-Plug 'neoclide/coc.nvim', { 'branch': 'master', 'do': 'yarn install --frozen-lockfile' }
+Plug 'neoclide/coc.nvim', { 'branch': 'master', 'do': 'npm ci' }
 ```
 
 Run command `:PlugInstall` in your (neo)vim.
@@ -50,7 +44,7 @@ use {'neoclide/coc.nvim', branch = 'release'}
 Build from source:
 
 ``` vim
-use {'neoclide/coc.nvim', branch = 'master', run = 'yarn install --frozen-lockfile'}
+use {'neoclide/coc.nvim', branch = 'master', run = 'npm ci'}
 ```
 
 Run command `:PackerInstall` in your (neo)vim.
@@ -66,7 +60,7 @@ call dein#add('neoclide/coc.nvim', { 'merged': 0, 'rev': 'release' })
 Build from source:
 
 ``` vim
-call dein#add('neoclide/coc.nvim', { 'merged': 0, 'rev': 'master', 'build': 'yarn install --frozen-lockfile' })
+call dein#add('neoclide/coc.nvim', { 'merged': 0, 'rev': 'master', 'build': 'npm ci' })
 ```
 
 **Note:** When `'merged': 0` not present, coc.nvim not able to start.
@@ -78,7 +72,7 @@ If you have trouble compiling from source when using dein, try these shell comma
 ```sh
 cd ~/.cache/dein/repos/github.com/neoclide/coc.nvim
 git clean -xfd
-yarn install --frozen-lockfile
+npm ci
 ```
 
 ### Using [NeoBundle](https://github.com/Shougo/neobundle.vim)
