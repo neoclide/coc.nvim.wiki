@@ -18,6 +18,7 @@
   - [Deno](#deno)
   - [Dhall](#dhall)
   - [Dockerfile](#dockerfile)
+  - [Docker Compose](#docker-compose)
   - [Elixir](#elixir)
   - [Elvish](#elvish)
   - [Erlang](#erlang)
@@ -419,6 +420,44 @@ Using [rcjsuen/dockerfile-language-server-nodejs](https://github.com/rcjsuen/doc
     "command": "docker-langserver",
     "filetypes": ["dockerfile"],
     "args": ["--stdio"]
+  }
+}
+```
+
+### Docker Compose
+
+Using [microsoft/compose-language-service](https://github.com/microsoft/compose-language-service)
+
+First, set the filetype of `docker-compose.yml` and `compose.yml` to `yaml.docker-compose` in `vimrc` or `init.vim`. Also set `g:coc_filetype_map` to map `yaml.docker-compose` to `dockercompose`.
+
+**Set the .vimrc or init.vim**:
+
+```vim
+au FileType yaml if bufname("%") =~# "docker-compose.yml" | set ft=yaml.docker-compose | endif
+au FileType yaml if bufname("%") =~# "compose.yml" | set ft=yaml.docker-compose | endif
+
+let g:coc_filetype_map = {
+  \ 'yaml.docker-compose': 'dockercompose',
+  \ }
+```
+
+**Installing a Language Server**:
+
+```bash
+npm i -g @microsoft/compose-language-service
+```
+
+**Set the coc-settings.json**:
+
+```jsonc
+{
+  "languageserver": {
+    "dockercompose": {
+      "command": "docker-compose-langserver",
+      "args": ["--stdio"],
+      "filetypes": ["dockercompose"]
+      "rootPatterns": [".git", ".env", "docker-compose.yml", "compose.yml"],
+    }
   }
 }
 ```
