@@ -455,8 +455,8 @@ npm i -g @microsoft/compose-language-service
     "dockercompose": {
       "command": "docker-compose-langserver",
       "args": ["--stdio"],
-      "filetypes": ["dockercompose"]
-      "rootPatterns": [".git", ".env", "docker-compose.yml", "compose.yml"],
+      "filetypes": ["dockercompose"],
+      "rootPatterns": [".git", ".env", "docker-compose.yml", "compose.yml"]
     }
   }
 }
