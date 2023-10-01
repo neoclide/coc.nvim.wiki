@@ -29,9 +29,19 @@ endfunction
 call SetupCommandAbbrs('C', 'CocConfig')
 ```
 
-## Variables reference
+## Variables expand
 
-Similar to vscode: [Variables Reference](https://code.visualstudio.com/docs/editor/variables-reference#_predefined-variables)
+Variables would be expanded in string values of configuration, supported
+variables:
+
+  • `${userHome}` the path of the user's home folder
+  • `${cwd}` current working directory of vim
+
+some additional variables see:
+
+```
+:h coc-configuration-expand
+```
 
 ## Why use JSON?
 
