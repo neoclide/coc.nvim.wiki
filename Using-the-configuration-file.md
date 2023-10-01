@@ -31,11 +31,10 @@ call SetupCommandAbbrs('C', 'CocConfig')
 
 ## Variables expand
 
-Variables would be expanded in string values of configuration, supported
-variables:
+Variables would be expanded in string values of configuration, supported variables:
 
-  • `${userHome}` the path of the user's home folder
-  • `${cwd}` current working directory of vim
+- `${userHome}` the path of the user's home folder
+- `${cwd}` current working directory of vim
 
 some additional variables see:
 
