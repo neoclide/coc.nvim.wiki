@@ -1343,9 +1343,20 @@ Note that the Dotty Language server is no longer recommended. Instead, it is rec
 
 ### Solidity
 
-Using [coc-solidity](https://github.com/qiuxiang/coc-solidity)
+- install [coc-solidity](https://github.com/qiuxiang/coc-solidity)
+- or install [@nomicfoundation/coc-solidity](https://github.com/NomicFoundation/hardhat-vscode/blob/development/server/README.md)
+- or try the [LSP](https://soliditylang.org/blog/2021/12/20/solidity-0.8.11-release-announcement/) of the native binary `solc` without an extension:
 
-    :CocInstall coc-solidity
+```jsonc
+"languageserver": {
+  "solidity": {
+    "command": "/path/to/solc",
+    "args": [ "--lsp" ],
+    "rootPatterns": [".git/"],
+    "filetypes": ["solidity"]
+  }
+}
+```
 
 ### SystemVerilog
 
