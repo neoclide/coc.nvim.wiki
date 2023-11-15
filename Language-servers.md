@@ -1357,6 +1357,19 @@ Note that the Dotty Language server is no longer recommended. Instead, it is rec
   }
 }
 ```
+- or try the language server from [vscode-solidity plugin](https://github.com/juanfranblanco/vscode-solidity). install the language server with `npm install -g @juanfranblanco/vscode-solidity-server`, then configure coc:
+
+```jsonc
+"languageserver": {
+  "solidity": {
+    "command": "vscode-solidity-server",
+    "args": [ "--stdio" ],
+    "rootPatterns": [".git/"],
+    "filetypes": ["solidity"]
+  }
+}
+```
+
 
 ### SystemVerilog
 
