@@ -7,6 +7,7 @@
   - [Apache Camel](#Apachecamel)
   - [Arduino](#Arduino)
   - [Bash](#bash)
+  - [Bitbake](#bitbake)
   - [C/C++/Objective-C](#ccobjective-c)
   - [CMake](#cmake)
   - [Clojure](#clojure)
@@ -209,6 +210,20 @@ Using [mads-hartmann/bash-language-server](https://github.com/mads-hartmann/bash
 }
 ```
 
+### Bash
+
+Via [bitbake-language-server](https://bitbake-language-server.readthedocs.io/en/latest/)
+
+```jsonc
+{
+  "languageserver": {
+    "bitbake": {
+      "command": "bitbake-language-server",
+      "filetypes": ["bitbake"]
+    },
+  }
+}
+```
 ### C/C++/Objective-C
 
 Using [clangd](https://clang.llvm.org/extra/clangd/Installation.html) with [coc-clangd](https://github.com/clangd/coc-clangd) or:
