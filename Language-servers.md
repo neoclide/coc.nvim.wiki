@@ -210,7 +210,7 @@ Using [mads-hartmann/bash-language-server](https://github.com/mads-hartmann/bash
 }
 ```
 
-### Bash
+### Bitbake
 
 Via [bitbake-language-server](https://bitbake-language-server.readthedocs.io/en/latest/)
 
