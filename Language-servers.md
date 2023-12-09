@@ -215,13 +215,11 @@ Using [mads-hartmann/bash-language-server](https://github.com/mads-hartmann/bash
 Via [bitbake-language-server](https://bitbake-language-server.readthedocs.io/en/latest/)
 
 ```jsonc
-{
-  "languageserver": {
-    "bitbake": {
-      "command": "bitbake-language-server",
-      "filetypes": ["bitbake"]
-    },
-  }
+"languageserver": {
+  "bitbake": {
+    "command": "bitbake-language-server",
+    "filetypes": ["bitbake"]
+  },
 }
 ```
 ### C/C++/Objective-C
