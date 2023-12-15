@@ -108,7 +108,7 @@ It takes a little bit of time for language servers to detect that you have modif
 
 ## My keymap is not working.
 
-Some plugins like [Ultisnips](https://github.com/SirVer/ultisnips) and [vim-closer](https://github.com/rstacruz/vim-closer) remap `<tab>` or `<cr>`. You can diagnose keyamp related issues using `:verbose imap <tab>`.
+Some plugins like [Ultisnips](https://github.com/SirVer/ultisnips) and [vim-closer](https://github.com/rstacruz/vim-closer) remap `<tab>` or `<cr>`. You can diagnose keymap related issues using `:verbose imap <tab>`.
 
 ## How can I profile vim?
 
