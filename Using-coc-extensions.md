@@ -296,6 +296,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-toml](https://github.com/kkiyama117/coc-toml)** for [`toml`](https://github.com/toml-lang/toml) using [taplo](https://github.com/tamasfe/taplo).
 * **[coc-translator](https://github.com/voldikss/coc-translator)** language transaction extension
 * **[coc-tsserver](https://github.com/neoclide/coc-tsserver)** for `javascript` and `typescript`.
+* **[coc-twoslash-queries](https://github.com/auvred/coc-twoslash-queries)** for [TypeScript twoslash queries](https://www.typescriptlang.org/play?#code/MYewdgzgLgBFDuIDKAbAhhAFgRQK4FMAnATxgF4YByY-CSgKAHpGZW3WA9AfiA).
 * **[coc-unocss](https://github.com/auvred/coc-unocss)** for [UnoCSS](https://unocss.dev).
 * **[coc-vetur](https://github.com/neoclide/coc-vetur)** for `vue`, use [vetur](https://github.com/vuejs/vetur).
 * **[coc-volar](https://github.com/yaegassy/coc-volar)** for `vue`, use [volar](https://github.com/johnsoncodehk/volar). (scoped packages: `@yaegassy/coc-volar`).
