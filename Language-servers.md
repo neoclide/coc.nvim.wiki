@@ -65,6 +65,7 @@
   - [Scala](#scala)
   - [Solidity](#solidity)
   - [SystemVerilog](#systemverilog)
+  - [systemd](#systemd)
   - [Terraform](#terraform)
   - [Typst](#typst)
   - [V](#v)
@@ -1404,6 +1405,24 @@ Example settings file
                 "systemverilog.launchConfiguration": "/TOOL/PATH/verilator -sv -Wall --lint-only",
                 "systemverilog.formatCommand": "/TOOL/PATH/verible-verilog-format"
             }
+        }
+    }
+}
+```
+
+### Systemd
+
+Uses [systemd-language-server](https://github.com/psacawa/systemd-language-server).
+
+Installation: `pip install systemd-language-server`
+
+Settings file:
+```jsonc
+{
+    "languageserver": {
+        "systemd-language-server": {
+          "command": "systemd-language-server",
+          "filetypes": ["systemd"]
         }
     }
 }
