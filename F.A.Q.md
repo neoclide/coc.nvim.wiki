@@ -1,5 +1,57 @@
 Here are some common problems that you may need to understand when working with coc.nvim.
 
+## How to use the `<TAB>` key in insert mode to jump directly outside pairs of symbols like `()`, `""`,`''`?
+
+We can implement this requirement by customizing the configuration file (`.vimrc` or `coc.vim` which is in the directory `coc.nvim/plugin/`) and writing a vim script function to help to jump out from within pairs of symbols as intelligently as using the IDE's `<TAB>` key, and without switching vim's mode.
+
+**Here are the steps:**
+
+1. Use the command `vim` in any directory to get to the welcome screen of vim.
+2. In the welcome screen, we use `:h coc-completioin-example` to open the `coc.txt` document, and will come directly to the completion example section, which provides more configuration examples than those in `README.md`.
+3. Scrolling down, we can see this configuration suggestion where he tells us how to use the `<TAB>` key to trigger completion, completion confirm, snippet expand and jump like VSCode:
+```txt
+Map <tab> for trigger completion, completion confirm, snippet expand and jump
+like VSCode:
+
+  inoremap <silent><expr> <TAB>
+    \ coc#pum#visible() ? coc#_select_confirm() :
+    \ coc#expandableOrJumpable() ?
+    \ "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
+    \ CheckBackspace() ? "\<TAB>" :
+    \ coc#refresh()
+
+  function! CheckBackspace() abort
+    let col = col('.') - 1
+    return !col || getline('.')[col - 1]  =~# '\s'
+  endfunction
+
+  let g:coc_snippet_next = '<tab>'
+```
+4. Let's copy this code above and paste it into the configuration file mentioned above(i.e. `.vimrc` or `coc.vim/plugin/coc.vim`).
+5. In the end, we just need to make some changes to this code and add a script function `NextCharIsPair()`, and this is all that's left after the changes:
+```vim
+" Map <tab> for trigger completion, completion confirm, snippet expand and jump, jump outside closing bracket or other pairs of symbols like VSCode
+inoremap <silent><expr> <Tab>
+  \ coc#pum#visible() ? coc#_select_confirm() :
+  \ coc#expandableOrJumpable() ?
+  \ "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
+  \ NextCharIsPair() ? "\<Right>" :
+  \ CheckBackspace() ? "\<Tab>" :
+  \ coc#refresh()
+
+function! CheckBackspace() abort
+  let col = col('.') - 1 
+  return !col || getline('.')[col - 1]  =~# '\s'
+endfunction
+
+function! NextCharIsPair() abort
+  let col = col('.') - 1 
+  let l:next_char = getline('.')[col]
+  return l:next_char =~# ')\|]\|}\|>\|""\|"\|`'
+endfunction
+```
+N.B. that the coc-snippets extension is required for this to work, which can be installed using the commands `:CocInstall coc-snippets`.
+
 ## `<tab>` not working well with copilot.vim
 
 copilot.vim remaps your `<tab>`, it checks `pumvisible` but not `coc#pum#visible`, so it not work well with the custom popup menu.
