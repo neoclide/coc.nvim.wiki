@@ -49,6 +49,8 @@ function! NextCharIsPair() abort
   let l:next_char = getline('.')[col]
   return l:next_char =~# ')\|]\|}\|>\|''\|"\|`'
 endfunction
+
+let g:coc_snippet_next = '<tab>'
 ```
 N.B. that the coc-snippets extension is required for this to work, which can be installed using the commands `:CocInstall coc-snippets`.
 
