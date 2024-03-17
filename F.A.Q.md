@@ -47,7 +47,7 @@ endfunction
 function! NextCharIsPair() abort
   let col = col('.') - 1 
   let l:next_char = getline('.')[col]
-  return l:next_char =~# ')\|]\|}\|>\|""\|"\|`'
+  return l:next_char =~# ')\|]\|}\|>\|''\|"\|`'
 endfunction
 ```
 N.B. that the coc-snippets extension is required for this to work, which can be installed using the commands `:CocInstall coc-snippets`.
