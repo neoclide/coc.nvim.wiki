@@ -152,9 +152,20 @@ For more information check out [Using the configuration file](https://github.com
 
 For features like [workspace_didChangeWatchedFiles](https://microsoft.github.io/language-server-protocol/specification#workspace_didChangeWatchedFiles) to work, you will need to install [watchman](https://facebook.github.io/watchman) by following <https://facebook.github.io/watchman/docs/install>.
 
-Watchman works great even when you have multiple (neo)vim instances started in the same directory.
+Watchman works great even when you have multiple (neo)vim instances started in the same directory. You can [configure watchman](https://facebook.github.io/watchman/docs/config) to ignore some directories with `.watchmanconfig` configuration file in your project root:
+
+```json
+{
+  "ignore_dirs": [
+    "dist",
+    "node_modules"
+  ]
+}
+```
 
 **Warning:** Don't create `.watchmanconfig` file in your home directory.
+
+**Note:** An undocumented global configuration: put `.watchman.json` in your $HOME root, https://github.com/facebook/watchman/blob/ebeb2427595e8c758a05fe9e6f9a63797216c4ab/watchman/WatchmanConfig.cpp#L97
 
 **Note:** watchman can use a lot of memory! Run `watchman watch-del-all` in your shell to free some memory.
 
