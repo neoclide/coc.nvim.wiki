@@ -71,6 +71,7 @@
   - [V](#v)
   - [Vala](#vala)
   - [Vue](#vue)
+  - [YANG](#yang)
   - [Zig](#zig)
   - [vim/erb/markdown](#vimerbmarkdown)
 
@@ -1504,7 +1505,9 @@ Using [coc-vetur](https://github.com/neoclide/coc-vetur)
 
 ### YANG
 
-Using [`yang-lsp`](https://github.com/TypeFox/yang-lsp)
+Using [yang-lsp](https://github.com/TypeFox/yang-lsp)
+
+Make sure `yang-language-server` is findable in your `PATH` variable, otherwise specify the full path to the `yang-language-server` executable
 
 ```jsonc
 "languageserver": {
