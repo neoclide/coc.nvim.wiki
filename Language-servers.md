@@ -1502,6 +1502,19 @@ Using [coc-vetur](https://github.com/neoclide/coc-vetur)
 
     :CocInstall coc-vetur
 
+### YANG
+
+Using [`yang-lsp`](https://github.com/TypeFox/yang-lsp)
+
+```jsonc
+"languageserver": {
+  "yls": {
+    "command": "yang-language-server",
+    "filetypes": ["yang"],
+  }
+}
+```
+
 ### Zig
 
 Using [coc-zig](https://github.com/UltiRequiem/coc-zig)
