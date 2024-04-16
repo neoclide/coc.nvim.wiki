@@ -1514,6 +1514,7 @@ Make sure `yang-language-server` is findable in your `PATH` variable, otherwise 
   "yls": {
     "command": "yang-language-server",
     "filetypes": ["yang"],
+    "rootPatterns": ["yang.settings", ".git/"],
   }
 }
 ```
