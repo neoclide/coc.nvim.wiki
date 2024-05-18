@@ -1293,7 +1293,7 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
         "selectionRanges",
         "semanticHighlighting",
         "completion"
-      ]
+      ],
       "formatter": "auto"
     },
     "filetypes": ["ruby"]
