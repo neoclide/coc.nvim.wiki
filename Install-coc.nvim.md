@@ -80,7 +80,7 @@ npm ci
 Use `release` branch:
 
 ``` vim
-NeoBundle 'neoclide/coc.nvim', 'release'
+NeoBundle 'neoclide/coc.nvim', {'branch': 'master', 'build': 'npm ci'}
 ```
 
 ### Using [Paq](https://github.com/savq/paq-nvim)
