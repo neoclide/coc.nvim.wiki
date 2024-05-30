@@ -2,7 +2,7 @@ Coc.nvim is mostly written in TypeScript and runs on Node.js.
 
 ## Requirements
 
-* `neovim` >= `0.4.0` or `vim` >= `8.1.1719 ` (run `:version` or `vim --version` to find your Vim version)
+* `neovim` >= `0.8.0` or `vim` >= `9.0.0438 ` (run `:version` or `vim --version` to find your Vim version)
 * `node` >= `16.18`
 
 Install [Node.js](https://nodejs.org/)
