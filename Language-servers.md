@@ -187,7 +187,8 @@ See the installation instructions in the README file of this LSP.
     "command":"/path/to/arduino-language-server",
     "rootPatterns":["*.ino"],
     "filetypes":["arduino"],
-    "args":["-cli", "/path/to/arduino-cli", "-clangd", "/path/to/clangd", "-cli-config", "/path/to/arduino-cli.yaml"]
+    "args":["-cli", "/path/to/arduino-cli", "-clangd", "/path/to/clangd", "-cli-config", "/path/to/arduino-cli.yaml", "-fqbn", "board:name"],
+    "disabledFeatures":["semanticTokens"]
   }
 }
 ```
