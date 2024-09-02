@@ -45,9 +45,10 @@ To make a user defined language server track LSP communication, add a `trace.ser
 }
 ```
 
-However, the output of LSP communication is very terse. You can make use of [language-server-protocol-inspector](https://github.com/microsoft/language-server-protocol-inspector), which looks like this:
+However, the output of LSP communication is very terse. You can use [LSP Log Parser](https://lsp-log-parser.netlify.app) to parse/view/filter the logs:
 
-<img width="833" alt="lsp inspector" src="https://user-images.githubusercontent.com/251450/42982989-c32a21d2-8c16-11e8-84ea-630497a24900.png">
+<img width="808" alt="LSP Log Parser" src="https://github.com/user-attachments/assets/6dad0f44-3f4c-4774-947d-e221f8368661">
+
 
 ## Using Chrome Developer Tools
 
