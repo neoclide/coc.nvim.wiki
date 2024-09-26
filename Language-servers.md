@@ -8,6 +8,7 @@
   - [Arduino](#Arduino)
   - [Bash](#bash)
   - [Bitbake](#bitbake)
+  - [Blueprint](#blueprint)
   - [C/C++/Objective-C](#ccobjective-c)
   - [CMake](#cmake)
   - [Clojure](#clojure)
@@ -222,6 +223,19 @@ Via [bitbake-language-server](https://bitbake-language-server.readthedocs.io/en/
   "bitbake": {
     "command": "bitbake-language-server",
     "filetypes": ["bitbake"]
+  },
+}
+```
+
+### Blueprint
+
+Using [blueprint-compiler](https://gitlab.gnome.org/jwestman/blueprint-compiler)
+```jsonc
+"languageserver": {
+  "blueprint": {
+    "command": "blueprint-compiler",
+    "args": ["lsp"],
+    "filetypes": ["blueprint", "blp"]
   },
 }
 ```
