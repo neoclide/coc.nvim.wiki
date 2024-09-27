@@ -44,6 +44,7 @@
   - [LaTeX](#latex)
   - [Lua](#lua)
   - [Markdown](#markdown)
+  - [Meson](#meson)
   - [Nim](#nim)
   - [Nix](#nix)
   - [OCaml and ReasonML](#ocaml-and-reasonml)
@@ -961,6 +962,21 @@ Make sure your Java environment variables are rights and change the path in the 
 Using [coc-markdownlint](https://github.com/fannheyward/coc-markdownlint), which has a codeAction support to autofix errs.
 
     :CocInstall coc-markdownlint
+
+### Meson
+
+Using [mesonlsp](https://github.com/JCWasmx86/MesonLSP)
+
+```jsonc
+"languageserver": {
+  "meson": {
+    "command": "mesonlsp",
+    "rootPatterns": ["meson.build", "meson_options.txt"],
+    "args": ["--lsp"],
+    "filetypes": ["meson"]
+  }
+}
+```
 
 ### Nim
 
