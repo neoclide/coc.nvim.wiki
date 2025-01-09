@@ -1055,6 +1055,18 @@ Using [ocaml-lsp](https://github.com/ocaml/ocaml-lsp) and opam
 }
 ```
 
+Using [ocaml-lsp](https://github.com/ocaml/ocaml-lsp) and dune
+
+```jsonc
+"languageserver": {
+  "ocaml-lsp": {
+    "command": "dune",
+    "args": ["tools", "exec", "ocamllsp", "--"],
+    "filetypes": ["ocaml", "reason"]
+  }
+}
+```
+
 Using [ocaml-lsp](https://github.com/ocaml/ocaml-lsp) and esy
 
 ```jsonc
