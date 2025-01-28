@@ -664,6 +664,7 @@ Associate F# file extensions with fsharp
 
 Using the [builtin language server](https://gleam.run/news/v0.21-introducing-the-gleam-language-server/)
 
+
 ```
 {
   "languageserver": {
@@ -675,6 +676,22 @@ Using the [builtin language server](https://gleam.run/news/v0.21-introducing-the
   }
 }
 ```
+
+Make sure the gleam binary is available in your system's PATH. If it’s not, replace `"command": "gleam"` with the full path to the binary:
+
+```
+{
+  "languageserver": {
+    "gleam": {
+      "command": "full/path/to/gleam",
+      "args": ["lsp"],
+      "filetypes": ["gleam"]
+    }
+  }
+}
+```
+
+> Note: If the gleam binary is not in your PATH, the language server will not work unless you provide the full path.
 
 ### Go
 
