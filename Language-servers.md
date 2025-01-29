@@ -68,6 +68,7 @@
   - [Solidity](#solidity)
   - [SystemVerilog](#systemverilog)
   - [systemd](#systemd)
+  - [tailwindcss](#tailwindcss)
   - [Terraform](#terraform)
   - [Typst](#typst)
   - [V](#v)
@@ -1506,6 +1507,20 @@ Settings file:
           "filetypes": ["systemd"]
         }
     }
+}
+```
+
+### tailwindcss
+
+Using [tailwindcss-language-server](https://github.com/tailwindlabs/tailwindcss-intellisense/tree/main/packages/tailwindcss-language-server).
+
+```jsonc
+"languageserver": {
+  "tailwindcss": {
+    "command": "tailwindcss-language-server",
+    "filetypes": ["html", "jsx", "tsx"],
+    "rootPatterns": ["tailwind.config.*"]
+  }
 }
 ```
 
