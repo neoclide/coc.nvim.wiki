@@ -184,9 +184,11 @@ You can also use Chrome to debug extensions, checkout <https://github.com/neocli
 
 You can find available coc extensions by searching [coc.nvim on npm](https://www.npmjs.com/search?q=keywords%3Acoc.nvim), or use [coc-marketplace](https://github.com/fannheyward/coc-marketplace), which can search and install extensions in coc.nvim directly.
 
+* **[coc-alex](https://github.com/Freed-Wu/coc-alex)** for `alex`
 * **[coc-angular](https://github.com/iamcco/coc-angular)** for `angular`.
 * **[coc-ansible](https://github.com/yaegassy/coc-ansible)** for `yaml.ansible`, use [ansible-language-server](https://github.com/ansible/ansible-language-server) (scoped packages: `@yaegassy/coc-ansible`)
 * **[coc-astro](https://github.com/yaegassy/coc-astro)** for `astro`, use [@astrojs/language-server](https://www.npmjs.com/package/@astrojs/language-server). (scoped packages: `@yaegassy/coc-astro`)
+* **[coc-biome](https://github.com/fannheyward/coc-biome)**, [biome](https://biomejs.dev) extension
 * **[coc-black-formatter](https://github.com/yaegassy/coc-black-formatter)** for `python`, [microsoft/vscode-black-formatter](https://github.com/microsoft/vscode-black-formatter)'s langauge server extension. (scoped packages: `@yaegassy/coc-black-formatter`)
 * **[coc-blade](https://github.com/yaegassy/coc-blade)** for `blade`, laravel blade templates extension. Provides "formatter", "linter", "completion" and more...
 * **[coc-browser](https://github.com/voldikss/coc-browser)** for browser words completion
@@ -249,9 +251,11 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-markdown-preview-enhanced](https://github.com/weirongxu/coc-markdown-preview-enhanced)** [Markdown Preview Enhanced](https://shd101wyy.github.io/markdown-preview-enhanced/) for coc.nvim
 * **[coc-markmap](https://github.com/gera2ld/coc-markmap)** [markdown + mindmap](https://markmap.js.org/) for coc.nvim
 * **[coc-metals](https://github.com/scalameta/coc-metals)** for Scala using [`Metals`](http://scalameta.org/metals/)
+* **[coc-meson](https://github.com/Freed-Wu/coc-meson)** for `mesonbuild`
 * **[coc-mypy](https://github.com/yaegassy/coc-mypy)** for `python`, [microsoft/vscode-mypy](https://github.com/microsoft/vscode-mypy)'s langauge server extension. (scoped packages: `@yaegassy/coc-mypy`)
 * **[coc-nav](https://github.com/yuki-yano/coc-nav)** Provides the context of the cursor position.
 * **[coc-nginx](https://github.com/yaegassy/coc-nginx)** for `nginx`, use [nginx-language-server](https://github.com/pappasam/nginx-language-server) and [nginxfmt](https://pypi.org/project/nginxfmt/) (scoped packages: `@yaegassy/coc-nginx`)
+* **[coc-nix](https://github.com/Freed-Wu/coc-nix) for `nixos`
 * **[coc-omnisharp](https://github.com/yatli/coc-omnisharp)** for `csharp` and `visualbasic`.
 * **[coc-perl](https://github.com/ryuta69/coc-perl)** for `perl`.
 * **[coc-phpactor](https://github.com/phpactor/coc-phpactor)** for `php`, using [phpactor](https://github.com/phpactor/phpactor)
