@@ -332,6 +332,8 @@ Using [cmake-language-server](https://github.com/regen100/cmake-language-server)
 ```
 ### Common Lisp
 
+It is currently broken and cannot be installed. See https://github.com/UltiRequiem/coc-cl/issues/7 (the issue is closed, but it was not fixed, the server is still not installable).
+
 Use [`coc-cl`](https://github.com/UltiRequiem/coc-cl)
 ```
 :CocInstall coc-cl
