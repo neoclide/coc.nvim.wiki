@@ -732,6 +732,8 @@ Using [sourcegraph/go-langserver](https://github.com/sourcegraph/go-langserver)
 
 ### Godot
 
+The Godot language server starts when you open Godot. By default, it opens a server in port `6005`. To configure the server host and port, go to `Editor > Editor Settings > Network > Language Server`.
+
 ```json
 "languageserver": {
     "godot": {
