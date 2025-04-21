@@ -29,6 +29,7 @@
   - [Fortran](#fortran)
   - [FSharp](#fsharp)
   - [Gleam](#gleam)
+  - [GLSL](#glsl)
   - [Go](#go)
   - [Godot](#godot)
   - [GraphQL](#graphql)
@@ -695,6 +696,19 @@ Make sure the gleam binary is available in your system's PATH. If it’s not, re
 ```
 
 > Note: If the gleam binary is not in your PATH, the language server will not work unless you provide the full path.
+
+### GLSL
+
+Using [glsl_analyzer](https://github.com/nolanderc/glsl_analyzer)
+
+```jsonc
+"languageserver": {
+  "glsl": {
+    "command": "glsl_analyzer",
+    "filetypes": ["glsl", "vert", "tecs", "tese", "frag", "geom", "comp"]
+  }
+}
+```
 
 ### Go
 
