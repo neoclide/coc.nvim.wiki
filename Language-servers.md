@@ -1204,6 +1204,19 @@ Use one of them below:
 - [coc-jedi](https://github.com/pappasam/coc-jedi) for [jedi-language-server](https://github.com/pappasam/jedi-language-server)
 - [coc-ruff](https://github.com/yaegassy/coc-ruff) for [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
 
+Or [pyrefly](https://pyrefly.org)
+
+```json
+"languageserver": {
+  "pyrefly": {
+    "command": "pyrefly",
+    "args": ["lsp"],
+    "filetypes": ["python"],
+    "rootPatterns": ["pyrefly.toml", "pyproject.toml", ".git"],
+  }
+},
+```
+
 ### R
 
 First install language server from `R`:
