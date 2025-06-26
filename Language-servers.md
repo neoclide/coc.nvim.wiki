@@ -1134,7 +1134,9 @@ Use [coc-perl](https://github.com/bmeneg/coc-perl) is recommended.
 
 Try [marlonfan/coc-phpls](https://github.com/marlonfan/coc-phpls) or one of the following methods:
 
-Using [bmewburn/intelephense-docs](https://github.com/bmewburn/intelephense-docs)
+Using:
+- [Intelephense FAQ](https://intelephense.com/faq.html)
+- [bmewburn/intelephense-docs](https://github.com/bmewburn/intelephense-docs)
 
 **Recommended** (way faster than php-language-server)
 
@@ -1145,6 +1147,7 @@ Using [bmewburn/intelephense-docs](https://github.com/bmewburn/intelephense-docs
     "args": ["--stdio"],
     "filetypes": ["php"],
     "initializationOptions": {
+      "licenceKey": "<YOUR_LICENSE_KEY>",
       "storagePath": "/tmp/intelephense"
     }
   }
