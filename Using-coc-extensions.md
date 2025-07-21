@@ -307,6 +307,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-volar](https://github.com/yaegassy/coc-volar)** for `vue`, use [volar](https://github.com/johnsoncodehk/volar). (scoped packages: `@yaegassy/coc-volar`).
 * **[coc-vimlsp](https://github.com/iamcco/coc-vimlsp)** for `viml`.
 * **[coc-webview](https://github.com/weirongxu/coc-webview)** Using an external browser to support the webview.
+* **[coc-wolfram](https://github.com/p135246/coc-wolfram)** for [Wolfram LSP](https://github.com/WolframResearch/LSPServer).
 * **[coc-xml](https://github.com/fannheyward/coc-xml)** for `xml`, use [lsp4xml](https://github.com/angelozerr/lsp4xml).
 * **[coc-yaml](https://github.com/neoclide/coc-yaml)** for `yaml`
 * **[coc-yank](https://github.com/neoclide/coc-yank)** provides yank highlights & history.
