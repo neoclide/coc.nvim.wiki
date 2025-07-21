@@ -33,6 +33,13 @@ Plug 'neoclide/coc.nvim', { 'branch': 'master', 'do': 'npm ci' }
 
 Run command `:PlugInstall` in your (neo)vim.
 
+### Using [lazy.nvim](https://github.com/folke/lazy.nvim)
+Use default release branch (recommended):
+
+``` lua
+{ 'neoclide/coc.nvim', branch = 'release', }
+```
+
 ### Using [packer.nvim](https://github.com/wbthomason/packer.nvim)
 
 Use default release branch (recommended):
