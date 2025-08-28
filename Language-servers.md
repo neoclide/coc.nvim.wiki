@@ -67,6 +67,7 @@
   - [SQL](#sql)
   - [Scala](#scala)
   - [Solidity](#solidity)
+  - [Swift](#swift)
   - [SystemVerilog](#systemverilog)
   - [systemd](#systemd)
   - [tailwindcss](#tailwindcss)
@@ -1470,6 +1471,20 @@ If you'd like to use Metals without the coc-metals extension, make sure the gene
 ```
 
 Note that the Dotty Language server is no longer recommended. Instead, it is recommended to use Metals for Dotty/Scala 3.
+
+### Swift
+
+[sourcekit-lsp](https://github.com/swiftlang/sourcekit-lsp) is shipped with the Swift toolchain. If you have a working Swift installation, you will already have this installed. It is also bundled along with Xcode.
+
+```jsonc
+"languageserver": {
+  "swift": {
+    "command": "sourcekit-lsp",
+    "filetypes": ["swift"],
+    "rootPatterns": ["Package.swift"]
+  }
+}
+```
 
 ### Solidity
 
