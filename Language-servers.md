@@ -66,6 +66,7 @@
   - [Rust](#rust)
   - [SQL](#sql)
   - [Scala](#scala)
+  - [Shader Slang](#shader-slang)
   - [Solidity](#solidity)
   - [Swift](#swift)
   - [SystemVerilog](#systemverilog)
@@ -1482,6 +1483,17 @@ Note that the Dotty Language server is no longer recommended. Instead, it is rec
     "command": "sourcekit-lsp",
     "filetypes": ["swift"],
     "rootPatterns": ["Package.swift"]
+  }
+}
+```
+### Shader Slang
+Using [slangd](https://github.com/shader-slang/slang)
+```jsonc
+"languageserver": {
+  "shaderslang": {
+    "command": "slangd",
+    "filetypes": ["shaderslang"],
+    "rootPatterns": [".git/"]
   }
 }
 ```
