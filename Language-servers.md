@@ -534,7 +534,22 @@ Using the [builtin language server](https://elv.sh/ref/command.html#command-line
 
 ### Erlang
 
-Using [erlang_ls](https://github.com/erlang-ls/erlang_ls)
+## Using [Erlang Language Platform (ELP)](https://github.com/whatsapp/erlang-language-platform)
+
+Assuming that `elp` is in the execution path
+
+```jsonc
+"languageserver": {
+  "elp": {
+    "command": "elp",
+    "args": ["server"],
+    "filetypes": ["erlang"]
+  }
+}
+```
+
+## Using [erlang_ls](https://github.com/erlang-ls/erlang_ls)
+Note: erlang_ls is archived and should not be used.
 
 Assuming that `erlang_ls` is in the execution path
 
