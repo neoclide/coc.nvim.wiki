@@ -315,8 +315,7 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-zls](https://github.com/xiyaowong/coc-zls)** zls extension, for `zig`
 * **[coc-radio](https://github.com/coc-plugin/coc-radio)** coc internet radio player.
 * **[coc-any-rule](https://github.com/coc-plugin/coc-any-rule)** coc regex, fork of [vscode any-rule](https://github.com/any86/any-rule).
-* **[coc-quicktype](https://github.com/coc-plugin/coc-quicktype)** coc-quicktype is capable of generating strongly typed models or serializers from JSON queries, making it easy to process JSON in a type safe manner in many programming languages.
-
+* **[coc-quicktype](https://github.com/coc-plugin/coc-quicktype)** coc-quicktype is json to type.
 
 
 **Tips:** use `:CocConfig` to edit the configuration file. Completion & validation are supported after `coc-json` is installed.
