@@ -1410,27 +1410,26 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
         "signatureHelp": true,
         "typeHierarchy": true,
         "workspaceSymbol": true
-      }
+      },
+      "featuresConfiguration": {
+        "inlayHint": {
+          "implicitHashValue": true,
+          "implicitRescue": true
+        }
+      },
+      "indexing": {
+        "excludedPatterns": ["path/to/excluded/file.rb"],
+        "includedPatterns": ["path/to/included/file.rb"],
+        "excludedGems": ["gem1", "gem2", "etc."],
+        "excludedMagicComments": ["compiled:true"]
+      },
+      "formatter": "auto",
+      "linters": [],
+      "experimentalFeaturesEnabled": false
     },
     "filetypes": ["ruby"],
-    "featuresConfiguration": {
-      "inlayHint": {
-        "implicitHashValue": true,
-        "implicitRescue": true
-      }
-    },
-    "indexing": {
-      "excludedPatterns": ["path/to/excluded/file.rb"],
-      "includedPatterns": ["path/to/included/file.rb"],
-      "excludedGems": ["gem1", "gem2", "etc."],
-      "excludedMagicComments": ["compiled:true"]
-    },
-    "formatter": "auto",
-    "linters": [],
-    "experimentalFeaturesEnabled": false
   }
-},
-
+}
 ```
 
 ### Rust
