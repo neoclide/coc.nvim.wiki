@@ -875,6 +875,36 @@ Use [coc-java](https://github.com/neoclide/coc-java) is recommended.
 ### Javascript/Typescript
 
 Use [coc-tsserver](https://github.com/neoclide/coc-tsserver) is recommended.
+<br/><br/>
+Or try [typescript-go](https://github.com/microsoft/typescript-go)(still a work in progress):
+```bash
+npm install -g @typescript/native-preview
+```
+```jsonc
+"languageserver": {
+  "tsgo": {
+    "command": "tsgo",
+    "args": ["--lsp", "--stdio"],
+    "filetypes": ["typescript", "javascript", "typescriptreact", "javascriptreact"],
+    "settings": {
+      "typescript.inlayHints.variableTypes.enabled": true,
+      "javascript.inlayHints.variableTypes.enabled": true,
+      "typescript.inlayHints.parameterNames.enabled": "all",
+      "javascript.inlayHints.parameterNames.enabled": "all",
+      "typescript.inlayHints.parameterTypes.enabled": true,
+      "javascript.inlayHints.parameterTypes.enabled": true,
+      "typescript.inlayHints.functionLikeReturnTypes.enabled": true,
+      "javascript.inlayHints.functionLikeReturnTypes.enabled": true,
+      "typescript.inlayHints.propertyDeclarationTypes.enabled": true,
+      "javascript.inlayHints.propertyDeclarationTypes.enabled": true,
+      "typescript.inlayHints.enumMemberValues.enabled": true,
+      "javascript.inlayHints.enumMemberValues.enabled": true,
+    },
+  }
+}
+```
+For `settings` field, refer to  [`vscode/extensions/typescript-language-features/package.json`](https://github.com/microsoft/vscode/blob/main/extensions/typescript-language-features/package.json#L151C9-L151C9)
+
 
 ### Json
 
