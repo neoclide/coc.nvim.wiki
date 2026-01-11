@@ -77,6 +77,7 @@
   - [V](#v)
   - [Vala](#vala)
   - [Vue](#vue)
+  - [WebAssembly](#webassembly)
   - [YANG](#yang)
   - [Zig](#zig)
   - [vim/erb/markdown](#vimerbmarkdown)
@@ -1702,6 +1703,19 @@ Using [`vala-language-server`](https://github.com/benwaffle/vala-language-server
 Using [coc-vetur](https://github.com/neoclide/coc-vetur)
 
     :CocInstall coc-vetur
+
+### WebAssembly
+
+Using [WebAssembly Language Tools](https://github.com/g-plane/wasm-language-tools).
+
+```jsonc
+"languageserver": {
+  "wasm-language-tools": {
+    "command": "wat_server",
+    "filetypes": ["wat"]
+  }
+}
+```
 
 ### YANG
 
