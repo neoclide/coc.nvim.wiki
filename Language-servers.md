@@ -1251,6 +1251,7 @@ Using [purescript-language-server](https://github.com/nwolverson/purescript-lang
 Use one of them below:
 
 - [coc-pyright](https://github.com/fannheyward/coc-pyright) for [Pyright](https://github.com/microsoft/pyright)
+- [coc-basedpyright](https://github.com/fannheyward/coc-basedpyright) for [BasedPyright](https://github.com/DetachHead/basedpyright)
 - [coc-pylsp](https://github.com/yaegassy/coc-pylsp) for [python-lsp-server](https://github.com/python-lsp/python-lsp-server)
 - [coc-jedi](https://github.com/pappasam/coc-jedi) for [jedi-language-server](https://github.com/pappasam/jedi-language-server)
 - [coc-ruff](https://github.com/yaegassy/coc-ruff) for [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
