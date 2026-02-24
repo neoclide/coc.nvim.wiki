@@ -49,6 +49,7 @@
   - [Nim](#nim)
   - [Nix](#nix)
   - [OCaml and ReasonML](#ocaml-and-reasonml)
+  - [Oxc](#oxc)
   - [Perl](#perl)
   - [PHP](#php)
   - [PureScript](#purescript)
@@ -1173,6 +1174,65 @@ Using [reason-language-server](https://github.com/jaredly/reason-language-server
   }
 }
 ```
+
+### Oxc
+
+Using [coc-oxc](https://github.com/oxc-project/coc-oxc)
+
+Or:
+
+#### [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+
+```bash
+npm install -g oxlint
+# For type-aware linting, currently in alpha
+npm install -g oxlint-tsgolint
+```
+```jsonc
+"languageserver": {
+  "oxlint": {
+    "command": "oxlint",
+    "args": ["--lsp"],
+    "filetypes": ["typescript", "javascript", "vue", "typescriptreact", "javascriptreact"],
+    "settings": {
+      "oxc_language_server": {
+        "unusedDisableDirectives": "warn",
+        "typeAware": true
+      }
+    }
+  }
+}
+```
+For `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
+
+#### [Oxfmt](https://oxc.rs/docs/guide/usage/formatter)
+
+currently in beta
+```bash
+npm install -g oxfmt
+```
+```jsonc
+"languageserver": {
+  "oxfmt": {
+    "command": "oxfmt",
+    "args": ["--lsp"],
+    "formatterPriority": 1000,
+    "filetypes": [
+      "typescript",
+      "javascript",
+      "vue",
+      "typescriptreact",
+      "javascriptreact",
+      "json",
+      "jsonc"
+    ],
+    "settings": {
+      "oxc_language_server": {}
+    }
+  }
+}
+```
+For `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
 
 ### Perl
 
