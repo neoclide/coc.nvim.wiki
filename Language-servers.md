@@ -10,6 +10,7 @@
   - [Bitbake](#bitbake)
   - [Blueprint](#blueprint)
   - [C/C++/Objective-C](#ccobjective-c)
+  - [C\#](#c)
   - [CMake](#cmake)
   - [Clojure](#clojure)
   - [Common Lisp](#Common-Lisp)
@@ -315,6 +316,13 @@ Using [cquery](https://github.com/cquery-project/cquery)
 }
 ```
 
+### C\#
+
+Use [`coc-csharp`](https://github.com/tcx4c70/coc-csharp)
+
+```
+:CocInstall @tcx4c70/coc-csharp
+```
 ### CMake
 
 Try [coc-cmake](https://github.com/voldikss/coc-cmake) (not implemented with LSP) or
