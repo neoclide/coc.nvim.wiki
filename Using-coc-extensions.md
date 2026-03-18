@@ -314,7 +314,6 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-yank](https://github.com/neoclide/coc-yank)** provides yank highlights & history.
 * **[coc-zig](https://github.com/UltiRequiem/coc-zig)** for `zig` files.
 * **[coc-zls](https://github.com/xiyaowong/coc-zls)** zls extension, for `zig`
-* **[coc-radio](https://github.com/coc-plugin/coc-radio)** coc internet radio player.
 * **[coc-any-rule](https://github.com/coc-plugin/coc-any-rule)** coc regex, fork of [vscode any-rule](https://github.com/any86/any-rule).
 * **[coc-quicktype](https://github.com/coc-plugin/coc-quicktype)** generate strongly typed models or serializers through JSON .
 * **[coc-live-server](https://github.com/coc-plugin/coc-live-server)** Launch a development local Server with live reload feature for static & dynamic pages.
