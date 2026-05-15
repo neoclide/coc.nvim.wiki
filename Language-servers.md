@@ -76,6 +76,7 @@
   - [tailwindcss](#tailwindcss)
   - [Terraform](#terraform)
   - [Typst](#typst)
+  - [UnoCSS](#unocss)
   - [V](#v)
   - [Vala](#vala)
   - [Vue](#vue)
@@ -1738,6 +1739,31 @@ Using [`typst-lsp`](https://github.com/nvarner/typst-lsp).
   }
 }
 ```
+
+### UnoCSS
+
+Using [unocss-language-server](https://github.com/unocss/unocss/tree/main/packages-integrations/language-server)
+
+```bash
+npm install -g @unocss/language-server
+```
+
+```jsonc
+"languageserver": {
+  "unocss": {
+    "command": "unocss-language-server",
+    "args": ["--stdio"],
+    "filetypes": ["vue"],
+    "rootPatterns": ["uno.config.ts"],
+    "settings": {
+      "unocss.autocomplete.maxItems": 100
+    }
+  },
+}
+```
+
+For `filetypes` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/src/constants.ts  
+For `settings` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/README.md#configurations
 
 ### V
 
