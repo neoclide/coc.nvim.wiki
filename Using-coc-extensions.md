@@ -314,5 +314,6 @@ You can find available coc extensions by searching [coc.nvim on npm](https://www
 * **[coc-yank](https://github.com/neoclide/coc-yank)** provides yank highlights & history.
 * **[coc-zig](https://github.com/UltiRequiem/coc-zig)** for `zig` files.
 * **[coc-zls](https://github.com/xiyaowong/coc-zls)** zls extension, for `zig`
+* **[coc-vscode-loader](https://github.com/coc-plugin/coc-vscode-loader)** Run `vscode extensions` seamlessly in coc.nvim
 
 **Tips:** use `:CocConfig` to edit the configuration file. Completion & validation are supported after `coc-json` is installed.
