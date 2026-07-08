@@ -887,14 +887,14 @@ Use [coc-java](https://github.com/neoclide/coc-java) is recommended.
 
 Use [coc-tsserver](https://github.com/neoclide/coc-tsserver) is recommended.
 <br/><br/>
-Or try [typescript-go](https://github.com/microsoft/typescript-go)(still a work in progress):
+Or try [typescript-go](https://github.com/microsoft/typescript-go):
 ```bash
-npm install -g @typescript/native-preview
+npm install -g typescript
 ```
 ```jsonc
 "languageserver": {
   "tsgo": {
-    "command": "tsgo",
+    "command": "tsc",
     "args": ["--lsp", "--stdio"],
     "filetypes": ["typescript", "javascript", "typescriptreact", "javascriptreact"],
     "settings": {
@@ -914,7 +914,7 @@ npm install -g @typescript/native-preview
   }
 }
 ```
-For `settings` field, refer to  [`vscode/extensions/typescript-language-features/package.json`](https://github.com/microsoft/vscode/blob/main/extensions/typescript-language-features/package.json#L151C9-L151C9)
+For `settings` field, refer to  [`vscode/extensions/typescript-language-features/package.json`](https://github.com/microsoft/vscode/blob/main/extensions/typescript-language-features/package.json#L164)
 
 
 ### Json
