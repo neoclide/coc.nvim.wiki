@@ -746,31 +746,39 @@ Using [gopls](https://github.com/golang/tools/tree/master/gopls)
 
 ```jsonc
 "languageserver": {
-  "golang": {
+  "gopls": {
     "command": "gopls",
+    "args": ["serve"],
     "rootPatterns": ["go.mod"],
-    "filetypes": ["go"]
-  }
-}
-```
-
-If want more debug，add` "args": ["serve", "-debug", "0.0.0.0:8484", "-rpc.trace"],` below `command`.
-
-Using [sourcegraph/go-langserver](https://github.com/sourcegraph/go-langserver)
-
-```jsonc
-"languageserver": {
-  "golang": {
-    "command": "go-langserver",
-    "filetypes": ["go"],
-    "initializationOptions": {
-      "gocodeCompletionEnabled": true,
-      "diagnosticsEnabled": true,
-      "lintTool": "golint"
+    "filetypes": ["go", "gomod", "gowork"],
+    "settings": {
+      "gopls": {
+        "semanticTokens": true,
+        "semanticTokenTypes": {
+          // Vim's syntax highlighting is more colorful
+          "string": false
+        },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "ignoredError": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
     }
   }
 }
 ```
+For `settings.gopls`, refer to [Settings](https://github.com/golang/tools/blob/master/gopls/doc/settings.md)    
+&nbsp;&nbsp;&nbsp;&nbsp;For [`semanticTokenTypes`](https://github.com/golang/tools/blob/master/gopls/doc/settings.md#semantictokentypes-mapstringbool), refer to [Semantic Tokens](https://github.com/golang/tools/blob/master/gopls/doc/features/passive.md#semantic-tokens)    
+&nbsp;&nbsp;&nbsp;&nbsp;For [`hints`](https://github.com/golang/tools/blob/master/gopls/doc/settings.md#hints-mapenumbool), refer to [Inlay hints](https://github.com/golang/tools/blob/master/gopls/doc/inlayHints.md)    
+
+To [start a debug server](https://github.com/golang/tools/blob/master/gopls/doc/troubleshooting.md#capture-logs) that will allow you to see profiles and memory usage, extend `args` to:  
+`"args": ["serve", "--debug=localhost:6060"],`
 
 ### Godot
 
