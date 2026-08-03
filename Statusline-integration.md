@@ -8,7 +8,7 @@ The `coc#status()` function includes diagnostic status information of the curren
 ### Current function symbol
 If you want to display the name of the current enclosing symbol (eg. function name), you can use the `b:coc_current_function` buffer-bound variable.
 
-To update its value automatically (updated on `CursorHold`), you need to set `"coc.preferences.currentFunctionSymbolAutoUpdate": true` in your config. 
+To update its value automatically (updated on `CursorMove`), you need to set `"coc.preferences.currentFunctionSymbolAutoUpdate": true` in your config.
 
 Alternatively, if you want to handle the updates manually, you can call `CocAction("getCurrentFunctionSymbol")`, which will return the symbol name and update the `b:coc_current_function` variable.
 

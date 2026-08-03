@@ -1,10 +1,10 @@
 ## Snippet support
 
-The `snippets` module of coc.nvim can parse [VS Code snippets](https://code.visualstudio.com/docs/editor/userdefinedsnippets#_snippet-syntax) and [UltiSnips snippets](https://github.com/SirVer/ultisnips/blob/master/doc/UltiSnips.txt).
+The snippet engine of coc.nvim can expand [VS Code snippet](https://code.visualstudio.com/docs/editor/userdefinedsnippets#_snippet-syntax) and [UltiSnips snippet](https://github.com/SirVer/ultisnips/blob/master/doc/UltiSnips.txt) formats.
 
 Most UltiSnips snippet features should work, except for `UltiSnips-snippet-actions` and some regex patterns that are not supported by JavaScript (including `(?x)`, `(?s)`, `\Z`, and `(?(id/name)yes-pattern|no-pattern)`, which are rarely used).
 
-**Note**: coc.nvim itself doesn't come with any snippets or snippet engines. Language servers can provide completion items in snippet format, and if you want coc.nvim to load and expand snippets, it's recommended to use [coc-snippets](https://github.com/neoclide/coc-snippets).
+**Note**: coc.nvim's snippet engine can expand snippet-format completion items provided by language servers. To load and expand custom snippets (VS Code or UltiSnips snippet files), install [coc-snippets](https://github.com/neoclide/coc-snippets).
 
 There are also extensions like [coc-ultisnips](https://www.npmjs.com/package/coc-ultisnips) and [coc-neosnippet](https://www.npmjs.com/package/coc-neosnippet) that provide basic completion support for snippets only.
 
@@ -21,10 +21,10 @@ The snippet is designed to expand only when the completion is confirmed (`<C-y>`
 To make `<cr>` confirm completion, use this insert-mode mapping:
 
 ``` vim
-inoremap <silent><expr> <cr> pumvisible() ? coc#_select_confirm() : 
+inoremap <silent><expr> <cr> pumvisible() ? coc#pum#select_confirm() :
                                            \"\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 ```
-* `coc#_select_confirm()` helps select the first completion item when necessary and sends `<C-y>` to vim to confirm the completion.
+* `coc#pum#select_confirm()` helps select the first completion item when necessary and sends `<C-y>` to vim to confirm the completion.
 * `\<C-g>u` is used to break the undo chain at the current position.
 * `coc#on_enter()` notifies coc.nvim that you have pressed `<enter>`, so it can format your code on `<enter>`.
 
@@ -51,7 +51,7 @@ To make snippet completion work just like in VS Code, install [coc-snippets](htt
 
 ``` vim
 inoremap <silent><expr> <TAB>
-      \ pumvisible() ? coc#_select_confirm() :
+      \ pumvisible() ? coc#pum#select_confirm() :
       \ coc#expandableOrJumpable() ? "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
       \ CheckBackSpace() ? "\<TAB>" :
       \ coc#refresh()

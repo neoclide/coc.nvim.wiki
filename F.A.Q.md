@@ -14,7 +14,7 @@ Map <tab> for trigger completion, completion confirm, snippet expand and jump
 like VSCode:
 
   inoremap <silent><expr> <TAB>
-    \ coc#pum#visible() ? coc#_select_confirm() :
+    \ coc#pum#visible() ? coc#pum#select_confirm() :
     \ coc#expandableOrJumpable() ?
     \ "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
     \ CheckBackspace() ? "\<TAB>" :
@@ -32,7 +32,7 @@ like VSCode:
 ```vim
 " Map <tab> to trigger completion, confirm completion, expand and jump snippets, and jump out of closing brackets or other pairs of symbols like VSCode
 inoremap <silent><expr> <Tab>
-  \ coc#pum#visible() ? coc#_select_confirm() :
+  \ coc#pum#visible() ? coc#pum#select_confirm() :
   \ coc#expandableOrJumpable() ?
   \ "\<C-r>=coc#rpc#request('doKeymap', ['snippets-expand-jump',''])\<CR>" :
   \ NextCharIsPair() ? "\<Right>" :
@@ -154,11 +154,11 @@ Add `"diagnostic.refreshOnInsertMode": true` to the settings file to enable refr
 
 ## Diagnostic signs are not shown
 
-If other signs have a higher offset, the signs shown by coc.nvim won't be visible. You can raise the priority of coc.nvim's signs by adding `"diagnostic.signOffset": 9999999` to your `coc-settings.json` (the default value is 1000). You can also change the `signcolumn` option (available in the latest version of Neovim): `set signcolumn=auto:2`.
+If other signs have a higher priority, the signs shown by coc.nvim won't be visible. You can raise the priority of coc.nvim's signs by adding `"diagnostic.signPriority": 9999` to your `coc-settings.json` (the default value is 10). You can also change the `signcolumn` option (available in the latest version of Neovim): `set signcolumn=auto:2`.
 
 ## Sometimes no completion is triggered after a trigger character is typed
 
-It takes a little time for language servers to detect that you've modified a file and to display the appropriate completions. You can change how long the language server waits to finish the document change process before completion by setting `suggest.triggerCompletionWait` in your `coc-settings.json`; its default value is `50` (milliseconds).
+It takes a little time for language servers to detect that you've modified a file and to display the appropriate completions. You can change how long the language server waits to finish the document change process before completion by setting `suggest.triggerCompletionWait` in your `coc-settings.json`; its default value is `0` (milliseconds).
 
 ## My keymap is not working.
 
@@ -238,4 +238,4 @@ Check out `:h coc#float#has_scroll()`.
 
 ## How to open a link in the float window?
 
-Focus the window with `<C-w>w` if it's focusable on Neovim, and invoke `:call CocAction('openlink')`.
+Focus the window with `<C-w>w` if it's focusable on Neovim, and invoke `:call CocAction('openLink')`.

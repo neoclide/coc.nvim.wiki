@@ -36,7 +36,7 @@ inoremap <expr> <cr> coc#pum#visible() ? coc#pum#confirm() : "\<CR>"
 To make `<cr>` select the first completion item and confirm the completion when no item has been selected:
 
 ``` vim
-inoremap <silent><expr> <cr> coc#pum#visible() ? coc#_select_confirm() : "\<C-g>u\<CR>"
+inoremap <silent><expr> <cr> coc#pum#visible() ? coc#pum#select_confirm() : "\<C-g>u\<CR>"
 ```
 
 **Note:** `\<C-g>u` is used to break the undo sequence.
@@ -44,7 +44,7 @@ inoremap <silent><expr> <cr> coc#pum#visible() ? coc#_select_confirm() : "\<C-g>
 To make coc.nvim format your code on `<cr>`:
 
 ``` vim
-inoremap <silent><expr> <cr> coc#pum#visible() ? coc#_select_confirm() : "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+inoremap <silent><expr> <cr> coc#pum#visible() ? coc#pum#select_confirm() : "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 ```
 
 To confirm completion only when a completion item is selected, use `coc#pum#info()`:
@@ -92,11 +92,13 @@ Use the `:CocList sources` command to get the current completion source list.
 
 ### Bundled sources
 
-Name         |Shortcut| Description                                             
------------- |--------| -------------                                           
-`around`     |[A]     |Words of the current buffer.                                
-`buffer`     |[B]     |Words of other open buffers.                           
-`file`       |[F]     |Filename completion, auto-detected.  
+Name         | Description
+------------ | -------------
+`around`     | Words of the current buffer.
+`buffer`     | Words of other open buffers.
+`file`       | Filename completion, auto-detected.
+
+The shortcut shown in the completion menu defaults to the first three characters of the source name; customize it with `coc.source.{name}.shortcut`.
 
 ### Configuring sources
 

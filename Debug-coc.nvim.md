@@ -15,9 +15,9 @@ The JavaScript bundle will exist in the `build` folder.
 To rebuild the source code after making changes, run:
 
 ```
-node esbuild.js --watch
+npm run watch
 ``` 
-in your project root; this will use esbuild to compile the source code into a single JavaScript bundle.
+in your project root; this uses rolldown to compile the source code into a single JavaScript bundle.
 
 After each compile, restart the coc.nvim service with `:CocRestart` to use the new JavaScript code.
 
@@ -28,7 +28,7 @@ Restarting Vim is needed after you've made changes to coc.nvim's plugin code.
 To create a source map of the JavaScript bundle and compile the source code, run:
 
 ```
-NODE_ENV=development node esbuild.js
+NODE_ENV=development npm run build
 ```
 
 To enable source maps in error stack traces, install [source-map-support](https://github.com/evanw/node-source-map-support):
@@ -61,7 +61,8 @@ Use `:CocOpenLog` to open the log file.
 Import the logger module for logging:
 
 ``` js
-const logger = require('./util/logger')('workspace')
+const { createLogger } = require('./logger')
+const logger = createLogger('workspace')
 ```
 Use the logger to inspect any variable, for example:
 
@@ -69,7 +70,7 @@ Use the logger to inspect any variable, for example:
 logger.debug('variable:', variable)
 ```
 
-For coc.nvim extensions, use a `logger` object (`log4js.Logger`) from a property of `ExtensionContext`. For example:
+For coc.nvim extensions, use the `logger` object (`Logger`) from `ExtensionContext`. For example:
 
 ```js
 exports.activate = async (context) => {

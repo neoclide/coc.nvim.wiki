@@ -41,7 +41,7 @@ For a deeper dive into the purpose and implementation of coc extensions, please 
 
 ### Single-file extensions
 
-Coc.nvim will try to load JavaScript files from the `$VIMCONFIG/coc-extensions` folder. Each JavaScript file should be a coc.nvim extension.
+Coc.nvim will try to load JavaScript files from the `coc-extensions` folder under `g:coc_config_home` (default `~/.config/nvim`). Each JavaScript file should be a coc.nvim extension.
 
 An example coc extension that converts the character at the cursor position to its Unicode code point:
 
@@ -62,7 +62,7 @@ exports.activate = context => {
 }
 ```
 
-**Note:** it's not possible to use `package.json` to add additional contributions for single-file extensions.
+**Note:** single-file extensions can't be managed by the extensions list. To contribute extension metadata, create a `${name}.json` file alongside `${name}.js` with `activationEvents` and `contributes` properties.
 
 ### Install extensions
 
@@ -128,7 +128,7 @@ Use the command `:CocUpdate` or `:CocUpdateSync` to update extensions installed 
 
 For extensions loaded from vim's `rtp`, update them with your plugin manager.
 
-To enable automatic updates, set the `coc.preferences.extensionUpdateCheck` configuration to `"daily"` or `"weekly"` (defaults to `"never"`).
+To enable automatic updates, set the `extensions.updateCheck` configuration to `"daily"` or `"weekly"` (defaults to `"never"`).
 
 To upgrade extensions with a shell script, use a command like:
 
@@ -154,9 +154,9 @@ Run `:CocList extensions` to open the CocList buffer, which looks like:
 
 <img width="619" alt="screen shot 2018-09-10 at 10 28 06 pm" src="https://user-images.githubusercontent.com/251450/45303659-e475d380-b548-11e8-9671-8a3e8e116db4.png">
 
-* `?` means the extension is invalid
+* `?` means the extension isn't recognized by coc.nvim
 * `*` means the extension is activated
-* `+` means the extension is loaded
+* `+` means the extension's package.json is loaded, but the extension isn't activated
 * `-` means the extension is disabled
 
 Supported actions (press `<Tab>` to open the action menu):

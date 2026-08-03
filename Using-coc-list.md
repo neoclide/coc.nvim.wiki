@@ -75,7 +75,7 @@ Check out `:h coc-list` for detailed documentation.
 - `diagnostics`: diagnostics of the current workspace.
 - `links`: links of the current document, provided by the language server.
 - `lists`: available list sources.
-- `output`: current output channels.
+- `notifications`: notification history.
 
 ## Extensions
 
