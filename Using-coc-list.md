@@ -22,7 +22,7 @@ coc list is inspired by [denite.nvim](https://github.com/Shougo/denite.nvim) and
 - **Auto preview feature**: the preview window is adjusted when the cursor moves in the list window.
     ![2019-01-25 00_10_59](https://user-images.githubusercontent.com/251450/51693855-af22db80-203a-11e9-9bfe-a62cc49df23f.gif)
 
-- **Number select feature**: add `--number-select` to the `:CocList` command, then you can type 1-9 to run the default action on the item at that line.
+- **Number select feature**: add `--number-select` to the `:CocList` command, then type a line number in insert mode to run the default action on the item at that line (`0` selects the 10th line).
 - **Parse ANSI from item labels**: lists can pass labels containing ANSI codes, and the colors are parsed and highlighted as expected.
 
     <img width="747" alt="coc-lists demo" src="https://user-images.githubusercontent.com/251450/51694446-ca421b00-203b-11e9-9ee6-bd0259252f48.png">

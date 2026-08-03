@@ -108,8 +108,6 @@ You can configure completion sources with `coc-settings.json`:
 * `"coc.source.{name}.shortcut"`: the shortcut shown in the completion menu.
 * `"coc.source.{name}.priority"`: priority of the source; lower-priority sources are sorted after higher-priority sources when they have the same score.
 * `"coc.source.{name}.disableSyntaxes"`: syntax names used to disable the source for completion, e.g. `["comment", "string"]`.
-* `"coc.source.around.firstMatch"`: filter completion items by strict first-letter match; defaults to `true`.
-* `"coc.source.buffer.firstMatch"`: filter completion items by strict first-letter match; defaults to `true`.
 * `"coc.source.buffer.ignoreGitignore"`: ignore git-ignored files for buffer words; defaults to `true`.
 * `"coc.source.file.trimSameExts"`: filename extensions whose names are trimmed in file completion; defaults to `[".ts", ".js"]`.
 * `"coc.source.file.ignoreHidden"`: ignore hidden files in completion; defaults to `true`.
