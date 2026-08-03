@@ -1,14 +1,14 @@
-Coc.nvim is mostly written in TypeScript and runs on Node.js.
+coc.nvim is mostly written in TypeScript and runs on Node.js.
 
 ## Requirements
 
-* `neovim` >= `0.8.0` or `vim` >= `9.0.0438 ` (run `:version` or `vim --version` to find your Vim version)
+* `neovim` >= `0.8.0` or `vim` >= `9.0.0438` (run `:version` or `vim --version` to find your Vim version)
 * `node` >= `16.18`
 
-Install [Node.js](https://nodejs.org/)
+Install [Node.js](https://nodejs.org/).
 
 **Note:** coc.nvim finds `node` by calling `executable('node')` from within vim. Check out
-`:h g:coc_node_path` to customize node path.
+`:h g:coc_node_path` to customize the node path.
 
 **Note**: NixOS users must follow these steps:
 
@@ -31,10 +31,10 @@ Build from source:
 Plug 'neoclide/coc.nvim', { 'branch': 'master', 'do': 'npm ci' }
 ```
 
-Run command `:PlugInstall` in your (neo)vim.
+Run the `:PlugInstall` command in your (neo)vim.
 
 ### Using [lazy.nvim](https://github.com/folke/lazy.nvim)
-Use default release branch (recommended):
+Use the default release branch (recommended):
 
 ``` lua
 { 'neoclide/coc.nvim', branch = 'release', }
@@ -42,7 +42,7 @@ Use default release branch (recommended):
 
 ### Using [packer.nvim](https://github.com/wbthomason/packer.nvim)
 
-Use default release branch (recommended):
+Use the default release branch (recommended):
 
 ``` vim
 use {'neoclide/coc.nvim', branch = 'release'}
@@ -54,7 +54,7 @@ Build from source:
 use {'neoclide/coc.nvim', branch = 'master', run = 'npm ci'}
 ```
 
-Run command `:PackerInstall` in your (neo)vim.
+Run the `:PackerInstall` command in your (neo)vim.
 
 ### Using [dein.vim](https://github.com/Shougo/dein.vim)
 
@@ -70,9 +70,9 @@ Build from source:
 call dein#add('neoclide/coc.nvim', { 'merged': 0, 'rev': 'master', 'build': 'npm ci' })
 ```
 
-**Note:** When `'merged': 0` not present, coc.nvim not able to start.
+**Note:** Without `'merged': 0`, coc.nvim will not start.
 
-**Note:** Depends on your network and CPU, first build might take a while.
+**Note:** Depending on your network and CPU, the first build might take a while.
 
 If you have trouble compiling from source when using dein, try these shell commands:
 
@@ -107,7 +107,7 @@ git clone -b release https://github.com/neoclide/coc.nvim
 
 ### Using vim8's native package manager
 
-Unzip source code from release branch:
+Get the source code from the release branch:
 
 vim8:
 
@@ -129,37 +129,37 @@ nvim -c "helptags coc.nvim/doc/ | q"
 
 ## Check service state
 
-To check and see if the coc.nvim service is running, use command `:checkhealth` in neovim (not supported by vim); the output looks like:
+To check whether the coc.nvim service is running, use the `:checkhealth` command in neovim (not supported by vim). The output looks like:
 
 <img width="344" alt="screen shot 2018-07-08 at 11 02 23 pm" src="https://user-images.githubusercontent.com/251450/42421117-001a81ee-8303-11e8-929a-91da4ac9feea.png">
 
-Set `g:coc_node_path` variable to specify which `node` executable to start coc.nvim service from.
+Set the `g:coc_node_path` variable to specify the `node` executable used to start the coc.nvim service.
 
-Another useful command is `:CocInfo` — use it after the service has started to get some useful information on it.
+Another useful command is `:CocInfo` — use it after the service has started to get useful information about it.
 
 ## Install extensions for programming languages you use daily
 
-For example, for generic web-development consider `:CocInstall coc-tsserver coc-json coc-html coc-css`
+For example, for generic web development, consider `:CocInstall coc-tsserver coc-json coc-html coc-css`.
 
-For Python3 `:CocInstall coc-pyright`
+For Python 3: `:CocInstall coc-pyright`
 
-For PHP `:CocInstall coc-phpls`
+For PHP: `:CocInstall coc-phpls`
 
-and so on...
+and so on.
 
-For more information check out [Using coc extensions](https://github.com/neoclide/coc.nvim/wiki/Using-coc-extensions)
+For more information, check out [Using coc extensions](https://github.com/neoclide/coc.nvim/wiki/Using-coc-extensions).
 
 ## Add some configuration
 
-Run `:CocConfig`, which will open main config file `~/.config/nvim/coc-settings.json` (empty for new installation). Add empty JSON object (like `{}`) and add a list of [language servers configurations](https://github.com/neoclide/coc.nvim/wiki/Language-servers) not already covered by existing extensions (e.g. if you already installed `coc-pyright`, you don't need to add configuration for the `pyls` server).
+Run `:CocConfig`, which opens the main config file `~/.config/nvim/coc-settings.json` (empty for a new installation). Add an empty JSON object (`{}`) and then add configurations for [language servers](https://github.com/neoclide/coc.nvim/wiki/Language-servers) not already covered by existing extensions (e.g. if you already installed `coc-pyright`, you don't need to configure the `pyls` server).
 
-For more information check out [Using the configuration file](https://github.com/neoclide/coc.nvim/wiki/Using-the-configuration-file)
+For more information, check out [Using the configuration file](https://github.com/neoclide/coc.nvim/wiki/Using-the-configuration-file).
 
 ## Install watchman for file watching
 
-For features like [workspace_didChangeWatchedFiles](https://microsoft.github.io/language-server-protocol/specification#workspace_didChangeWatchedFiles) to work, you will need to install [watchman](https://facebook.github.io/watchman) by following <https://facebook.github.io/watchman/docs/install>.
+For features like [workspace_didChangeWatchedFiles](https://microsoft.github.io/language-server-protocol/specification#workspace_didChangeWatchedFiles) to work, you will need to install [watchman](https://facebook.github.io/watchman) by following the instructions at <https://facebook.github.io/watchman/docs/install>.
 
-Watchman works great even when you have multiple (neo)vim instances started in the same directory. You can [configure watchman](https://facebook.github.io/watchman/docs/config) to ignore some directories with `.watchmanconfig` configuration file in your project root:
+Watchman also works well when you have multiple (neo)vim instances started in the same directory. You can [configure watchman](https://facebook.github.io/watchman/docs/config) to ignore some directories using a `.watchmanconfig` configuration file in your project root:
 
 ```json
 {
@@ -170,11 +170,11 @@ Watchman works great even when you have multiple (neo)vim instances started in t
 }
 ```
 
-**Warning:** Don't create `.watchmanconfig` file in your home directory.
+**Warning:** Don't create a `.watchmanconfig` file in your home directory.
 
-**Note:** An undocumented global configuration: put `.watchman.json` in your $HOME root, https://github.com/facebook/watchman/blob/ebeb2427595e8c758a05fe9e6f9a63797216c4ab/watchman/WatchmanConfig.cpp#L97
+**Note:** An undocumented global configuration: put `.watchman.json` in your `$HOME` root. See https://github.com/facebook/watchman/blob/ebeb2427595e8c758a05fe9e6f9a63797216c4ab/watchman/WatchmanConfig.cpp#L97
 
-**Note:** watchman can use a lot of memory! Run `watchman watch-del-all` in your shell to free some memory.
+**Note:** watchman can use a lot of memory. Run `watchman watch-del-all` in your shell to free up some memory.
 
 ## Automation script
 
@@ -186,7 +186,7 @@ To set up coc.nvim and extensions faster on different machines, you can use a sh
 set -o nounset    # error when referencing undefined variable
 set -o errexit    # exit when command fails
 
-# Install latest nodejs
+# Install the latest Node.js
 if [ ! -x "$(command -v node)" ]; then
     curl --fail -LSs https://install-node.now.sh/latest | sh
     export PATH="/usr/local/bin/:$PATH"

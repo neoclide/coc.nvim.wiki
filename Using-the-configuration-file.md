@@ -1,5 +1,5 @@
-coc.nvim uses [jsonc](https://code.visualstudio.com/docs/languages/json) as configuration file format, the same as VSCode.
-It's json that supports comments, like:
+coc.nvim uses [jsonc](https://code.visualstudio.com/docs/languages/json) as the configuration file format, the same as VSCode.
+It's a JSON format that supports comments, like:
 
 ``` jsonc
 {
@@ -17,7 +17,7 @@ to your `.vimrc` or `init.vim`.
 
 ## Opening the configuration file
 
-Use the command `:CocConfig` to open your user configuration file, you can create a shortcut for the command like this:
+Use the `:CocConfig` command to open your user configuration file. You can create a shortcut for the command like this:
 ``` vim
 function! SetupCommandAbbrs(from, to)
   exec 'cnoreabbrev <expr> '.a:from
@@ -29,14 +29,14 @@ endfunction
 call SetupCommandAbbrs('C', 'CocConfig')
 ```
 
-## Variables expand
+## Variable expansion
 
-Variables would be expanded in string values of configuration, supported variables:
+Variables are expanded in string values of the configuration. Supported variables:
 
-- `${userHome}` the path of the user's home folder
-- `${cwd}` current working directory of vim
+- `${userHome}`: the path to the user's home folder
+- `${cwd}`: the current working directory of vim
 
-some additional variables see:
+For additional variables, see:
 
 ```
 :h coc-configuration-expand
@@ -45,29 +45,29 @@ some additional variables see:
 ## Why use JSON?
 
 * LSP uses JSON for language server configuration.
-* Extensions can contribute JSON schema for json validation.
+* Extensions can contribute a JSON schema for JSON validation.
 * [coc-json](https://github.com/neoclide/coc-json) can provide completion and validation for the settings file, which makes configuration much easier and more reliable.
-* Most configurations take effect just after the settings file is saved, you don't need to restart vim or coc.
+* Most configurations take effect as soon as the settings file is saved; you don't need to restart vim or coc.
 
-## Configuration file resolve
+## Resolving the configuration file
 
-To enable intellisense for `coc-settings.json`, install the json language extension [coc-json](https://github.com/neoclide/coc-json) by:
+To enable IntelliSense for `coc-settings.json`, install the JSON language extension [coc-json](https://github.com/neoclide/coc-json) by running:
 ```
 :CocInstall coc-json
 ```
-In your vim.
+in your vim.
 
-## Built in configurations
+## Built-in configurations
 
-Checkout `:h coc-config` for all built in configurations.
+Check out `:h coc-config` for all built-in configurations.
 
 ## Extension configuration
 
 Just like VSCode, each coc.nvim extension can contribute configuration sections, for example:
 
-* [coc-tsserver](https://github.com/neoclide/coc-tsserver) uses section `tsserver`, `typescript` and `javascript`
-* [coc-json](https://github.com/neoclide/coc-json) uses section `json`
+* [coc-tsserver](https://github.com/neoclide/coc-tsserver) uses the `tsserver`, `typescript`, and `javascript` sections
+* [coc-json](https://github.com/neoclide/coc-json) uses the `json` section
 
-To get detailed options for existing configurations, just try the completion in the file `coc-settings.json`:
+To see the available options for existing configurations, try completion in `coc-settings.json`:
 
 <img width="424" alt="screen shot 2018-07-13 at 2 17 26 pm" src="https://user-images.githubusercontent.com/251450/42675689-c9eb04e2-86a7-11e8-94b8-792f247a7394.png">

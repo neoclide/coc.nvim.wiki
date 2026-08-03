@@ -4,7 +4,7 @@
 - [Register custom language servers](#register-custom-language-servers)
 - [Example language server configuration](#example-language-server-configuration)
   - [Ada/SPARK](#adaspark)
-  - [Apache Camel](#Apachecamel)
+  - [Apache Camel](#apache-camel)
   - [Arduino](#Arduino)
   - [Bash](#bash)
   - [Bitbake](#bitbake)
@@ -39,7 +39,7 @@
   - [Haxe](#haxe)
   - [Html](#html)
   - [Java](#java)
-  - [Javascript/Typescript](#javascripttypescript)
+  - [JavaScript/TypeScript](#javascripttypescript)
   - [Json](#json)
   - [Julia](#julia)
   - [Kotlin](#kotlin)
@@ -98,8 +98,8 @@ for common language server configuration settings.
 
 There are three types of language servers: `module`, `executable`, and `socket`.
 
-- `module` type language servers are run by node.js and using node IPC for connection.
-- `executable` type language servers are spawned with an executable command while using stdio for connection.
+- `module` type language servers are run by node.js and use node IPC for connection.
+- `executable` type language servers are spawned from an executable command and use stdio for connection.
 - `socket` language servers are started in a separate process, normally used for debugging purposes.
 
 Different language server types have different configuration schema.
@@ -114,7 +114,7 @@ An example of `module` language server:
     "filetypes": ["foo"],
     "trace.server": "verbose",
     "rootPatterns": ["root.yml"],
-    // Used for debugging NodeJS
+    // Used for debugging Node.js
     // "execArgv": ["--nolazy", "--inspect-brk=6045"],
     "initializationOptions": {
     },
@@ -125,7 +125,7 @@ An example of `module` language server:
 }
 ```
 
-`module` and `filetypes` are required for module language server.
+`module` and `filetypes` are required for a module language server.
 
 An example of `executable` language server:
 
@@ -144,7 +144,7 @@ An example of `executable` language server:
 }
 ```
 
-`command` and `filetypes` are required for executable language server.
+`command` and `filetypes` are required for an executable language server.
 
 An example of socket language server:
 
@@ -157,18 +157,18 @@ An example of socket language server:
   }
 ```
 
-`port` is required for a socket service and user should start the socket server before coc starts.
+`port` is required for a socket service, and the user should start the socket server before coc starts.
 
 Install [coc-json](https://github.com/neoclide/coc-json) for completion and validation support.
 
 ## Example language server configuration
 
-Add `languageserver` section in your `coc-settings.json` for registering custom language servers.
+Add a `languageserver` section to your `coc-settings.json` to register custom language servers.
 
 ### Ada/SPARK
 
 Using [Ada Language Server](https://github.com/AdaCore/ada_language_server).
-See installation instructions on the Github homepage of this LSP.
+See the installation instructions on the GitHub homepage of this LSP.
 
 Via [coc-als](https://github.com/de-passage/coc-als), or:
 ```jsonc
@@ -179,7 +179,7 @@ Via [coc-als](https://github.com/de-passage/coc-als), or:
   }
 }
 ```
-### Apachecamel
+### Apache Camel
 
 Use [`coc-camel`](https://github.com/camel-tooling/coc-camel)
 
@@ -204,14 +204,14 @@ See the installation instructions in the README file of this LSP.
 ```
 
 Tips: 
-  - This LSP requires `clangd` and `arduino-cli` to work properly. Modify the values according to the locations of the binaries on your machine.
+  - This LSP requires `clangd` and `arduino-cli` to work properly. Adjust the values to match the locations of the binaries on your machine.
   - To determine (or generate if there isn't one) the location of `arduino-cli.yaml`, refer to [this page](https://arduino.github.io/arduino-cli/latest/configuration/).
 
 ### Bash
 
-Via [coc-sh](https://github.com/josa42/coc-sh) or
+Via [coc-sh](https://github.com/josa42/coc-sh) or:
 
-Using [mads-hartmann/bash-language-server](https://github.com/mads-hartmann/bash-language-server)
+Using [mads-hartmann/bash-language-server](https://github.com/mads-hartmann/bash-language-server):
 
 ```jsonc
 "languageserver": {
@@ -262,7 +262,7 @@ Using [clangd](https://clang.llvm.org/extra/clangd/Installation.html) with [coc-
 }
 ```
 
-Like many tools, clangd relies on the presence of a [JSON compilation database](https://clang.llvm.org/docs/JSONCompilationDatabase.html)
+Like many tools, clangd relies on the presence of a [JSON compilation database](https://clang.llvm.org/docs/JSONCompilationDatabase.html).
 
 Using [ccls](https://github.com/MaskRay/ccls)
 
@@ -346,7 +346,7 @@ Using [cmake-language-server](https://github.com/regen100/cmake-language-server)
 ```
 ### Common Lisp
 
-It is currently broken and cannot be installed. See https://github.com/UltiRequiem/coc-cl/issues/7 (the issue is closed, but it was not fixed, the server is still not installable).
+Note: it is currently broken and cannot be installed. See https://github.com/UltiRequiem/coc-cl/issues/7 (the issue is closed, but it was not fixed, and the server is still not installable).
 
 Use [`coc-cl`](https://github.com/UltiRequiem/coc-cl)
 ```
@@ -378,24 +378,23 @@ Using [`crystalline`](https://github.com/elbywan/crystalline). Follow the instru
     }
   }
 ```
-Make sure you have `crystalline` available in your PATH
+Make sure you have `crystalline` available in your `PATH`.
 
 ### CSS/Less/Sass
 
-Use [coc-css](https://github.com/neoclide/coc-css) is recommended.
+Using [coc-css](https://github.com/neoclide/coc-css) is recommended.
 
 ### Dart
 
-One option is use [coc-flutter](https://github.com/iamcco/coc-flutter), that leverages [analysis_server](https://github.com/dart-lang/sdk/blob/master/pkg/analysis_server/tool/lsp_spec/README.md) from [dart-sdk](https://github.com/dart-lang/sdk).
+One option is to use [coc-flutter](https://github.com/iamcco/coc-flutter), which leverages [analysis_server](https://github.com/dart-lang/sdk/blob/master/pkg/analysis_server/tool/lsp_spec/README.md) from [dart-sdk](https://github.com/dart-lang/sdk).
 
-Another option is configure analysis_server yourself. Use analysis_server from [dart-sdk](https://github.com/dart-lang/sdk):
+Another option is to configure analysis_server yourself. Use the analysis_server from [dart-sdk](https://github.com/dart-lang/sdk):
 
 ```jsonc
 "languageserver": {
   "dart": {
     "command": "dart",
     "args": [
-      " change this to the path of analysis_server
       "dart",
       "language-server",
       "--lsp",
@@ -415,7 +414,7 @@ Or use [natebosch/dart_language_server](https://github.com/natebosch/dart_langua
 ```jsonc
 "languageserver": {
   "dart": {
-    "command": "dart_language_server", // in windows is dart_language_server.bat
+    "command": "dart_language_server", // on Windows, use dart_language_server.bat
     "args": [],
     "filetypes": ["dart"],
     "initializationOptions": {},
@@ -515,7 +514,7 @@ npm i -g @microsoft/compose-language-service
 
 Using [elixir-ls](https://github.com/elixir-lsp/elixir-ls)
 
-If you want to use @spec suggestions you have to enable codelens.
+If you want to use `@spec` suggestions, you have to enable code lens.
 
 ```jsonc
 "codeLens.enable": true,
@@ -547,7 +546,7 @@ Using the [builtin language server](https://elv.sh/ref/command.html#command-line
 
 #### Using [Erlang Language Platform (ELP)](https://github.com/whatsapp/erlang-language-platform)
 
-Assuming that `elp` is in the execution path
+Assuming `elp` is in the execution path.
 
 ```jsonc
 "languageserver": {
@@ -562,7 +561,7 @@ Assuming that `elp` is in the execution path
 #### Using [erlang_ls](https://github.com/erlang-ls/erlang_ls)
 Note: erlang_ls is archived and should not be used.
 
-Assuming that `erlang_ls` is in the execution path
+Assuming `erlang_ls` is in the execution path.
 
 ```jsonc
 "languageserver": {
@@ -593,20 +592,20 @@ Using [elm-tooling/elm-language-server](https://github.com/elm-tooling/elm-langu
 }
 ```
 
-`elm-language-server` needs [`elm`](https://guide.elm-lang.org/install.html), [`elm-format`](https://github.com/avh4/elm-format) and [`elm-test`](https://github.com/elm-explorations/test)
+`elm-language-server` needs [`elm`](https://guide.elm-lang.org/install.html), [`elm-format`](https://github.com/avh4/elm-format), and [`elm-test`](https://github.com/elm-explorations/test).
 
 - If a path like `elmPath` is defined, it'll be used.
 - If a path is missing, `elm-language-server` will try to load it from a local npm installation folder. Otherwise a global installation provided via `PATH` is used.
-- `elmAnalyseTrigger`: `elm-analyse` (linting) is executed on 'change', 'save' or 'never' (default: 'change')
+- `elmAnalyseTrigger`: `elm-analyse` (linting) is executed on 'change', 'save', or 'never' (default: 'change').
 
-Check out [github page](https://github.com/elm-tooling/elm-language-server#cocnvim) for more information.
+Check out the [GitHub page](https://github.com/elm-tooling/elm-language-server#cocnvim) for more information.
 
 ### Flow
 
 Using [flow-language-server](https://github.com/flowtype/flow-language-server) (Note: project no longer maintained)
 
 ```jsonc
-// disable tsserver for javascript
+// disable tsserver for JavaScript
 "tsserver.enableJavascript": false,
 "languageserver": {
   "flow": {
@@ -656,7 +655,7 @@ Install [FsAutoComplete](https://github.com/fsharp/FsAutoComplete)
 
 `dotnet tool install --global fsautocomplete`
 
-Associate F# file extensions with fsharp
+Associate F# file extensions with `fsharp`:
 
 `autocmd BufNewFile,BufRead *.fs,*.fsx,*.fsi set filetype=fsharp`
 
@@ -782,7 +781,7 @@ To [start a debug server](https://github.com/golang/tools/blob/master/gopls/doc/
 
 ### Godot
 
-The Godot language server starts when you open Godot. By default, it opens a server in port `6005`. To configure the server host and port, go to `Editor > Editor Settings > Network > Language Server`.
+The Godot language server starts when you open Godot. By default, it opens a server on port `6005`. To configure the server host and port, go to `Editor > Editor Settings > Network > Language Server`.
 
 ```json
 "languageserver": {
@@ -811,7 +810,7 @@ Using [graphql-language-service-cli](https://www.npmjs.com/package/graphql-langu
 
 ### Groovy
 
-Using [`Language server for Groovy`](https://github.com/prominic/groovy-language-server). Check out sources, build it and place `groovy-language-server-all.jar` to any folder.
+Using [`Language server for Groovy`](https://github.com/prominic/groovy-language-server). Check out the sources, build it, and place `groovy-language-server-all.jar` in any folder.
 
 ```jsonc
 "languageserver": {
@@ -851,8 +850,8 @@ Using [Haskell Language Server](https://github.com/haskell/haskell-language-serv
 ```
 
 - You may also opt to use `ghcup` to easily install latest `ghc`, `cabal` and `hls` binaries to your `PATH`.
-- Check [HLS README](https://haskell-language-server.readthedocs.io/en/latest/features.html) about global cabal configuration to enable documentation on hover.
-- Run `haskell-language-server-wrapper generate-default-config` in order to see an example for all configuration and default values.
+- Check the [HLS README](https://haskell-language-server.readthedocs.io/en/latest/features.html) for the global cabal configuration to enable documentation on hover.
+- Run `haskell-language-server-wrapper generate-default-config` to see an example of all configuration and default values.
 
 With this you can avoid building anything from scratch and can start coding Haskell files right away.
 
@@ -860,7 +859,7 @@ With this you can avoid building anything from scratch and can start coding Hask
 
 Install the [coc-haxe](https://github.com/vantreeseba/coc-haxe) plugin, then run `:CocInstall coc-haxe`.
 
-Otherwise, you can use the language server that comes with VS Code, or manually build it yourself: see [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server), and then use the following json-settings.
+Otherwise, you can use the language server that comes with VS Code or build it manually yourself; see [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) and then use the following JSON settings.
 
 ```jsonc
 {
@@ -881,19 +880,19 @@ Otherwise, you can use the language server that comes with VS Code, or manually 
 }
 ```
 
-Where <path-to-server.js> can either be a server.js you built from source or simply downloaded as part of the Haxe Visual Studio Code extension ("/<you-home-folder>/.vscode/extensions/nadako.vshaxe-<version>/bin/server.js").
+Where `<path-to-server.js>` can be a `server.js` you built from source, or one downloaded as part of the Haxe VS Code extension (e.g. `~/.vscode/extensions/nadako.vshaxe-<version>/bin/server.js`).
 
-### Html
+### HTML
 
-Use [coc-html](https://github.com/neoclide/coc-html) is recommended.
+Using [coc-html](https://github.com/neoclide/coc-html) is recommended.
 
 ### Java
 
-Use [coc-java](https://github.com/neoclide/coc-java) is recommended.
+Using [coc-java](https://github.com/neoclide/coc-java) is recommended.
 
-### Javascript/Typescript
+### JavaScript/TypeScript
 
-Use [coc-tsserver](https://github.com/neoclide/coc-tsserver) is recommended.
+Using [coc-tsserver](https://github.com/neoclide/coc-tsserver) is recommended.
 <br/><br/>
 Or try [typescript-go](https://github.com/microsoft/typescript-go):
 ```bash
@@ -922,12 +921,12 @@ npm install -g typescript
   }
 }
 ```
-For `settings` field, refer to  [`vscode/extensions/typescript-language-features/package.json`](https://github.com/microsoft/vscode/blob/main/extensions/typescript-language-features/package.json#L164)
+For the `settings` field, refer to [`vscode/extensions/typescript-language-features/package.json`](https://github.com/microsoft/vscode/blob/main/extensions/typescript-language-features/package.json#L164).
 
 
-### Json
+### JSON
 
-use [coc-json](https://github.com/neoclide/coc-json) is recommended.
+Using [coc-json](https://github.com/neoclide/coc-json) is recommended.
 
 ### Julia
 
@@ -957,7 +956,7 @@ Install [coc-julia](https://github.com/fannheyward/coc-julia), or register the s
 
 Check out [JuliaEditorSupport/LanguageServer.jl](https://github.com/JuliaEditorSupport/LanguageServer.jl/wiki/Vim-and-Neovim) for more information.
 
-In case you hit [issue #836](https://github.com/julia-vscode/LanguageServer.jl/issues/836), the language server needs to be installed from master to avoid the problem:
+If you hit [issue #836](https://github.com/julia-vscode/LanguageServer.jl/issues/836), install the language server from master to avoid the problem:
 
 ```julia
 julia> using Pkg
@@ -986,7 +985,7 @@ Using [kotlin-language-server](https://github.com/fwcd/kotlin-language-server)
 
 Using [astoff/digestif](https://github.com/astoff/digestif)
 
-Make sure the digestif executable is available on your \$PATH or use absolute path as command. Installation instructions can be found [here](https://github.com/astoff/digestif#installation-and-set-up).
+Make sure the digestif executable is available on your `$PATH`, or use an absolute path as the command. Installation instructions can be found [here](https://github.com/astoff/digestif#installation-and-set-up).
 
 ```jsonc
 "languageserver": {
@@ -1008,9 +1007,9 @@ For [Texlab](https://texlab.netlify.com/), use [coc-texlab](https://github.com/f
 }
 ```
 
-- May need to add `let g:tex_flavor = "latex"` to correct buffer filetype, check it by `:echo &filetype`.
-- Adjust the path to textlab accordingly, or simply use as command name, from `PATH`.
-- For bibTeX integration, you should use package `biblatex`, check the gif on https://texlab.netlify.com/
+- You may need to add `let g:tex_flavor = "latex"` to get the correct buffer filetype; check it with `:echo &filetype`.
+- Adjust the path to texlab accordingly, or simply use its command name from `PATH`.
+- For bibTeX integration, use the `biblatex` package; check the GIF at https://texlab.netlify.com/
 
 ### Lua
 
@@ -1025,12 +1024,12 @@ Using [Alloyed/lua-lsp](https://github.com/Alloyed/lua-lsp)
 }
 ```
 
-Using [sumneko/lua-language-server](https://github.com/sumneko/lua-language-server). It's a little difficult to use `sumneko/lua-language-server` in coc.nvim directly, it's recommend to use [coc-sumneko-lua](https://github.com/xiyaowong/coc-sumneko-lua) that can download and setup for Lua. If you want to setup `sumneko/lua-language-server` in coc-settings.json, follow the steps: (tests on macOS, change the path if you're using Windows)
+Using [sumneko/lua-language-server](https://github.com/sumneko/lua-language-server). It's a little difficult to use `sumneko/lua-language-server` directly in coc.nvim; it's recommended to use [coc-sumneko-lua](https://github.com/xiyaowong/coc-sumneko-lua), which can download and set it up for Lua. If you want to set up `sumneko/lua-language-server` in `coc-settings.json`, follow these steps (tested on macOS; change the path if you're using Windows):
 
-1. install `sumneko.lua` in VSCode
+1. Install `sumneko.lua` in VSCode.
 2. `cd ~/.vscode/extensions/sumneko.lua-2.3.7`
-3. `chmod +x ./server/bin/macOS/lua-language-server`, have no idea why this is needed, because in my VSCode extension, the server is not executable.
-4. setup in your coc-settings.json:
+3. `chmod +x ./server/bin/macOS/lua-language-server`. It's unclear why this is needed; in my VSCode extension the server is not executable.
+4. Set it up in your `coc-settings.json`:
 
 ```json
 {
@@ -1047,7 +1046,7 @@ Using [sumneko/lua-language-server](https://github.com/sumneko/lua-language-serv
 
 Using [EmmyLua-LanguageServer](https://github.com/EmmyLua/EmmyLua-LanguageServer)
 
-Make sure your Java environment variables are rights and change the path in the args field according to your installation.
+Make sure your Java environment variables are set correctly, and change the path in the `args` field according to your installation.
 
 ```jsonc
 "languageserver": {
@@ -1062,7 +1061,7 @@ Make sure your Java environment variables are rights and change the path in the 
 
 ### Markdown
 
-Using [coc-markdownlint](https://github.com/fannheyward/coc-markdownlint), which has a codeAction support to autofix errs.
+Using [coc-markdownlint](https://github.com/fannheyward/coc-markdownlint), which has code action support to autofix errors.
 
     :CocInstall coc-markdownlint
 
@@ -1083,7 +1082,7 @@ Using [mesonlsp](https://github.com/JCWasmx86/MesonLSP)
 
 ### Nim
 
-Using [`nimlsp`](https://github.com/PMunch/nimlsp). Follow the instructions in the README of the repository. (Make sure that your Nimble bin directory is in your path)
+Using [`nimlsp`](https://github.com/PMunch/nimlsp). Follow the instructions in the README of the repository. (Make sure your Nimble bin directory is in your `PATH`.)
 
 ```jsonc
 "languageserver": {
@@ -1133,7 +1132,7 @@ Using [ocaml-language-server](https://github.com/ocaml-lsp/ocaml-language-server
 }
 ```
 
-If you installed merlin with opam
+If you installed merlin with opam:
 
 ```jsonc
 "languageserver": {
@@ -1220,11 +1219,11 @@ npm install -g oxlint-tsgolint
   }
 }
 ```
-For `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
+For the `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
 
 #### [Oxfmt](https://oxc.rs/docs/guide/usage/formatter)
 
-currently in beta
+Currently in beta.
 ```bash
 npm install -g oxfmt
 ```
@@ -1249,11 +1248,11 @@ npm install -g oxfmt
   }
 }
 ```
-For `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
+For the `oxc_language_server` field, refer to [oxc\_language\_server#workspace-options](https://github.com/oxc-project/oxc/tree/main/crates/oxc_language_server#workspace-options)
 
 ### Perl
 
-Use [coc-perl](https://github.com/bmeneg/coc-perl) is recommended.
+Using [coc-perl](https://github.com/bmeneg/coc-perl) is recommended.
 
 ### PHP
 
@@ -1263,7 +1262,7 @@ Using:
 - [Intelephense FAQ](https://intelephense.com/faq.html)
 - [bmewburn/intelephense-docs](https://github.com/bmewburn/intelephense-docs)
 
-**Recommended** (way faster than php-language-server)
+**Recommended** (much faster than php-language-server)
 
 ```jsonc
 "languageserver": {
@@ -1291,7 +1290,7 @@ Using [felixfbecker/php-language-server](https://github.com/felixfbecker/php-lan
 }
 ```
 
-Note: make sure you can start the server by use command and args.
+Note: make sure you can start the server with the given command and args.
 
 Via [coc-psalm](https://github.com/yaegassy/coc-psalm) or
 
@@ -1325,7 +1324,7 @@ Using [purescript-language-server](https://github.com/nwolverson/purescript-lang
 
 ### Python
 
-Use one of them below:
+Use one of the following:
 
 - [coc-pyright](https://github.com/fannheyward/coc-pyright) for [Pyright](https://github.com/microsoft/pyright)
 - [coc-basedpyright](https://github.com/fannheyward/coc-basedpyright) for [BasedPyright](https://github.com/DetachHead/basedpyright)
@@ -1333,7 +1332,7 @@ Use one of them below:
 - [coc-jedi](https://github.com/pappasam/coc-jedi) for [jedi-language-server](https://github.com/pappasam/jedi-language-server)
 - [coc-ruff](https://github.com/yaegassy/coc-ruff) for [ruff-lsp](https://github.com/charliermarsh/ruff-lsp)
 
-Or [pyrefly](https://pyrefly.org)
+Or use [pyrefly](https://pyrefly.org):
 
 ```json
 "languageserver": {
@@ -1348,15 +1347,15 @@ Or [pyrefly](https://pyrefly.org)
 
 ### R
 
-First install language server from `R`:
+First, install the `languageserver` package in R:
 
 ```r
 install.packages("languageserver")
 ```
 
-Use [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) extension.
+Use the [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) extension.
 
-If [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) does not work properly, according to instructions from [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver), add below languageserver object to configuration file:
+If [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) does not work properly, add the following `languageserver` object to your configuration file (per the instructions from [REditorSupport/languageserver](https://github.com/REditorSupport/languageserver)):
 
 ```jsonc
 "languageserver": {
@@ -1377,8 +1376,8 @@ If [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) does not work properly, ac
 
 ### Robot Framework
 
-- install [robotframework-lsp](https://pypi.org/project/robotframework-lsp/)
-- Configure robot filetype detection in neovim configuration file `autocmd BufNewFile,BufRead *.robot setlocal filetype=robot`
+- Install [robotframework-lsp](https://pypi.org/project/robotframework-lsp/).
+- Configure Robot filetype detection in your neovim configuration file with `autocmd BufNewFile,BufRead *.robot setlocal filetype=robot`.
 
 ```jsonc
 "languageserver": {
@@ -1386,7 +1385,7 @@ If [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) does not work properly, ac
         "command": "robotframework_ls",
         "filetypes": ["robot"],
         "settings": {
-         // here the ls configuration
+         // here goes the LS configuration
          }
     }
 }
@@ -1395,8 +1394,8 @@ If [coc-r-lsp](https://github.com/neoclide/coc-r-lsp) does not work properly, ac
 
 Using the [racket-langserver](https://github.com/jeapostrophe/racket-langserver)
 
-- Install racket-langserver `raco pkg install racket-langserver`
-- Add the below snippet to your coc config
+- Install racket-langserver with `raco pkg install racket-langserver`.
+- Add the snippet below to your coc config:
 
 ```jsonc
   "languageserver": {
@@ -1415,7 +1414,7 @@ Using the [racket-langserver](https://github.com/jeapostrophe/racket-langserver)
 
 ### Rome
 
-- install [`coc-rome`](https://github.com/fannheyward/coc-rome) which uses rome
+- Install [`coc-rome`](https://github.com/fannheyward/coc-rome) which uses rome.
 - or try [`rome`](https://github.com/romefrontend/rome) without an extension:
 
 ```jsonc
@@ -1440,7 +1439,7 @@ Using the [racket-langserver](https://github.com/jeapostrophe/racket-langserver)
 
 Using [coc-solargraph](https://github.com/neoclide/coc-solargraph)
 
-Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `solargraph.commandPath` to configure executable path of solargraph.
+Make sure solargraph is in your `$PATH` (e.g. `sudo gem install solargraph`), or use `solargraph.commandPath` to configure solargraph's executable path.
 
 #### Using [RuboCop](https://rubocop.org):
 
@@ -1557,9 +1556,9 @@ Make sure solargraph is in your \$PATH (sudo gem install solargraph) or use `sol
 }
 ```
 
-It's necessary to `rustup component add rust-src` and build `rust-analyzer` from sources, follow rust-analyzer [User Manual](https://rust-analyzer.github.io/manual.html#building-from-source).
+It's necessary to run `rustup component add rust-src` and build `rust-analyzer` from source; follow the rust-analyzer [User Manual](https://rust-analyzer.github.io/manual.html#building-from-source).
 
-For coc-rls do not add above configuration in `coc-settings.json` file just use ( `rustup component add rls rust-analysis rust-src`)
+For coc-rls, don't add the configuration above in `coc-settings.json`; just run `rustup component add rls rust-analysis rust-src`.
 
 ### SQL
 
@@ -1574,15 +1573,15 @@ Using [`sql-language-server`](https://github.com/joe-re/sql-language-server)
   }
 }
 ```
-The sdtio option is broken by it's `console.log`.
+The stdio option is broken by its `console.log`.
 
 ### Scala
 
 Using [scalameta/metals](https://github.com/scalameta/metals):
 
-Install [coc-metals](https://github.com/ckipp01/coc-metals), which will automate the Metals installation and also provide extra helpers.
+Install [coc-metals](https://github.com/ckipp01/coc-metals), which automates the Metals installation and provides extra helpers.
 
-If you'd like to use Metals without the coc-metals extension, make sure the generated metals-vim binary is available on your \$PATH and follow the instructions on the [Metals Website](http://scalameta.org/metals/docs/editors/vim.html).
+If you'd like to use Metals without the coc-metals extension, make sure the generated metals-vim binary is available on your `$PATH`, and follow the instructions on the [Metals website](http://scalameta.org/metals/docs/editors/vim.html).
 
 ```jsonc
 "languageserver": {
@@ -1594,11 +1593,11 @@ If you'd like to use Metals without the coc-metals extension, make sure the gene
 }
 ```
 
-Note that the Dotty Language server is no longer recommended. Instead, it is recommended to use Metals for Dotty/Scala 3.
+Note that the Dotty Language Server is no longer recommended; use Metals for Dotty/Scala 3 instead.
 
 ### Swift
 
-[sourcekit-lsp](https://github.com/swiftlang/sourcekit-lsp) is shipped with the Swift toolchain. If you have a working Swift installation, you will already have this installed. It is also bundled along with Xcode.
+[sourcekit-lsp](https://github.com/swiftlang/sourcekit-lsp) is shipped with the Swift toolchain. If you have a working Swift installation, you will already have this installed. It is also bundled with Xcode.
 
 ```jsonc
 "languageserver": {
@@ -1623,8 +1622,8 @@ Using [slangd](https://github.com/shader-slang/slang)
 
 ### Solidity
 
-- install [coc-solidity](https://github.com/qiuxiang/coc-solidity)
-- or install [@nomicfoundation/coc-solidity](https://github.com/NomicFoundation/hardhat-vscode/blob/development/server/README.md)
+- Install [coc-solidity](https://github.com/qiuxiang/coc-solidity).
+- Or install [@nomicfoundation/coc-solidity](https://github.com/NomicFoundation/hardhat-vscode/blob/development/server/README.md).
 - or try the [LSP](https://soliditylang.org/blog/2021/12/20/solidity-0.8.11-release-announcement/) of the native binary `solc` without an extension:
 
 ```jsonc
@@ -1637,7 +1636,7 @@ Using [slangd](https://github.com/shader-slang/slang)
   }
 }
 ```
-- or try the language server from [vscode-solidity plugin](https://github.com/juanfranblanco/vscode-solidity). install the language server with `npm install -g @juanfranblanco/vscode-solidity-server`, then configure coc:
+- Or try the language server from the [vscode-solidity plugin](https://github.com/juanfranblanco/vscode-solidity). Install it with `npm install -g @juanfranblanco/vscode-solidity-server`, then configure coc:
 
 ```jsonc
 "languageserver": {
@@ -1655,9 +1654,9 @@ Using [slangd](https://github.com/shader-slang/slang)
 
 Using [svlangserver](https://github.com/imc-trading/svlangserver).
 
-For installation, please check [this section in the readme](https://github.com/imc-trading/svlangserver#installation)
+For installation, check [this section in the readme](https://github.com/imc-trading/svlangserver#installation).
 
-Example settings file
+Example settings file:
 ```jsonc
 {
     "languageserver": {
@@ -1678,7 +1677,7 @@ Example settings file
 
 ### Systemd
 
-Uses [systemd-language-server](https://github.com/psacawa/systemd-language-server).
+Using [systemd-language-server](https://github.com/psacawa/systemd-language-server).
 
 Installation: `pip install systemd-language-server`
 
@@ -1710,7 +1709,7 @@ Using [tailwindcss-language-server](https://github.com/tailwindlabs/tailwindcss-
 
 ### Terraform
 
-Using [`Terraform-LSP`](https://github.com/juliosueiras/terraform-lsp). Build it and place it into any folder.
+Using [`Terraform-LSP`](https://github.com/juliosueiras/terraform-lsp). Build it and place it in any folder.
 
 ```jsonc
 "languageserver": {
@@ -1770,12 +1769,12 @@ npm install -g @unocss/language-server
 }
 ```
 
-For `filetypes` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/src/constants.ts  
-For `settings` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/README.md#configurations
+For the `filetypes` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/src/constants.ts  
+For the `settings` field, refer to https://github.com/unocss/unocss/blob/main/packages-integrations/vscode/README.md#configurations
 
 ### V
 
-Using [`vls`](https://github.com/vlang/vls). `v ls --install` to install it.
+Using [`vls`](https://github.com/vlang/vls). Run `v ls --install` to install it.
 
 ```jsonc
 "languageserver": {
@@ -1824,7 +1823,7 @@ Using [WebAssembly Language Tools](https://github.com/g-plane/wasm-language-tool
 
 Using [yang-lsp](https://github.com/TypeFox/yang-lsp)
 
-Make sure `yang-language-server` is findable in your `PATH` variable, otherwise specify the full path to the `yang-language-server` executable
+Make sure `yang-language-server` is available in your `PATH`; otherwise, specify the full path to the executable.
 
 ```jsonc
 "languageserver": {
@@ -1846,23 +1845,26 @@ Using [coc-zig](https://github.com/UltiRequiem/coc-zig)
 
 Using [`zls`](https://github.com/zigtools/zls#installation)
 
-Make sure `zls` is findable in your `PATH` variable, otherwise specify the full path to the `zls` executable
+Make sure `zls` is available in your `PATH`; otherwise, specify the full path to the `zls` executable.
 
 ```jsonc
-"zig": {
-  "command": "zls",
-  "filetypes": [
-    "zig"
-  ]
-},
-
+{
+  "languageserver": {
+    "zig": {
+      "command": "zls",
+      "filetypes": [
+        "zig"
+      ]
+    }
+  }
+}
 ```
 
 ### vim/erb/markdown
 
 Using [efm-langserver](https://github.com/mattn/efm-langserver)
 
-Location of efm-langserver config.yaml is:
+The default location of efm-langserver's config.yaml is:
 
 - UNIX: `$HOME/.config/efm-langserver/config.yaml`
 - Windows: `%APPDATA%\efm-langserver\config.yaml`

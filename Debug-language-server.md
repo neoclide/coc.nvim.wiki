@@ -1,36 +1,36 @@
 # Contents
 
-* [Checkout server stats](https://github.com/neoclide/coc.nvim/wiki/Debug-language-server#checkout-server-stats)
+* [Check out server stats](https://github.com/neoclide/coc.nvim/wiki/Debug-language-server#check-out-server-stats)
 * [Using output channel](https://github.com/neoclide/coc.nvim/wiki/Debug-language-server#using-output-channel)
 * [Using Chrome developer tools](https://github.com/neoclide/coc.nvim/wiki/Debug-language-server#using-chrome-developer-tools)
 
-## Checkout server stats
+## Check out server stats
 
-Use command `:CocList services` to open services list, you will have `id` `state` and `filetypes` for each service.
+Use the `:CocList services` command to open the services list. Each service shows its `id`, `state`, and `filetypes`.
 
 <img width="893" alt="list of running services" src="https://user-images.githubusercontent.com/251450/79318320-6609c080-7f39-11ea-9cfe-9921584a96d9.png">
 
-If a service id starts with `languageserver`, it comes from `languageserver` configuration in coc-settings.json, if not, it's from an extension of coc.nvim.
+If a service `id` starts with `languageserver`, it comes from the `languageserver` configuration in `coc-settings.json`; otherwise, it comes from a coc.nvim extension.
 
-The service does not start when a buffer's filetype does not match, use `:CocCommand document.echoFiletype` to get the detected filetype of the current buffer used by coc.nvim.
+A service does not start when it doesn't match a buffer's filetype. Use `:CocCommand document.echoFiletype` to get the filetype detected by coc.nvim for the current buffer.
 
 ## Using output channel
 
-The same as VS Code, each language server has its own output channel, the output channel can be opened by:
+As in VS Code, each language server has its own output channel. The output channel can be opened with:
 
 ```
 :CocCommand workspace.showOutput
 ```
 
-To make an output channel track all LSP communication, set `trace.server` to `verbose` in your `coc-settings.json`.
+To log all LSP communication in an output channel, set `trace.server` to `verbose` in your `coc-settings.json`.
 
-For example, to make `tsserver` from [coc-tsserver](https://github.com/neoclide/coc-tsserver) extension track LSP communication, use:
+For example, to log all LSP communication from `tsserver` in the [coc-tsserver](https://github.com/neoclide/coc-tsserver) extension, use:
 
 ``` json
   "tsserver.trace.server": "verbose",
 ```
 
-To make a user defined language server track LSP communication, add a `trace.server` section in your language server configuration:
+To log all LSP communication from a user-defined language server, add a `trace.server` entry to your language server configuration:
 
 ``` json
 "languageserver":{
@@ -52,7 +52,7 @@ However, the output of LSP communication is very terse. You can use [LSP Log Par
 
 ## Using Chrome Developer Tools
 
-You can use Google Chrome to debug a language server which is using node IPC (the language server has to be implemented by JavaScript like CSS language server from `coc-css`) for communication.
+You can use Google Chrome to debug a language server that communicates over node IPC (the language server must be implemented in JavaScript, like the CSS language server from `coc-css`).
 
 First, add `execArgv` to the language server settings:
 
@@ -60,8 +60,8 @@ First, add `execArgv` to the language server settings:
  "css.execArgv": ["--nolazy", "--inspect-brk=6045"]
 ```
 
-After the `css` service starts, open Chrome with the url `chrome://inspect`.
+After the `css` service starts, open the URL `chrome://inspect` in Chrome.
 
-Make sure the `Discover network targets` option is checked and you have the address added to `Target discovery settings`, and then you will have the debugging target.
+Make sure the `Discover network targets` option is checked and the address is added to `Target discovery settings`; the debugging target will then appear.
 
-**Note** it's recommended you install [coc-json](https://github.com/neoclide/coc-json) for automatic JSON completion.
+**Note**: It's recommended to install [coc-json](https://github.com/neoclide/coc-json) for automatic JSON completion.

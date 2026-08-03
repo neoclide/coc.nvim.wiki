@@ -1,10 +1,10 @@
-This page contains tips for debugging coc.nvim, if you have issues with a specific language server,
+This page contains tips for debugging coc.nvim. If you have issues with a specific language server,
 see https://github.com/neoclide/coc.nvim/wiki/Debug-language-server first.
 
 ## Build source code
 
 After cloning the repo, make sure you're using the `master` branch of coc.nvim, then install dependencies
-and build source code:
+and build the source code:
 
 ```
 npm ci
@@ -12,42 +12,40 @@ npm ci
 
 The JavaScript bundle will exist in the `build` folder.
 
-To build source code after changes made, run:
+To rebuild the source code after making changes, run:
 
 ```
 node esbuild.js --watch
 ``` 
-in your project root, which will use esbuild to compile source code into a single JavaScript bundle.
+in your project root; this will use esbuild to compile the source code into a single JavaScript bundle.
 
-After each compile, restart the coc.nvim service using `:CocRestart` to use new JavaScript code.
+After each compile, restart the coc.nvim service with `:CocRestart` to use the new JavaScript code.
 
 Restarting Vim is needed after you've made changes to coc.nvim's plugin code.
 
 ## Enable source map support
 
-To create source map of the JavaScript bundle, use:
+To create a source map of the JavaScript bundle and compile the source code, run:
 
 ```
 NODE_ENV=development node esbuild.js
 ```
 
-To compile source code.
-
-To enable source map for error stack, install [source-map-support](https://github.com/evanw/node-source-map-support):
+To enable source maps in error stack traces, install [source-map-support](https://github.com/evanw/node-source-map-support):
 
 ```
 yarn global add source-map-support
 ```
-Then use configuration like:
+Then use a configuration like:
 ``` vim
-" use command `yarn global dir` in your terminal to checkout yarn global directory.
+" Use the `yarn global dir` command in your terminal to check the yarn global directory.
 let g:coc_node_args = ['-r', expand('~/.config/yarn/global/node_modules/source-map-support/register')]
 ```
-in your vimrc, it will make tracing errors much easier.
+in your vimrc; this makes tracing errors much easier.
 
 ## Get results from console
 
-**Warning:** you should avoid usage of `process.stdout`, `process.stdin` and related methods from `console`, since coc.nvim has to use stdio for communication between it and (neo)vim.
+**Warning:** avoid using `process.stdout`, `process.stdin`, and related `console` methods, because coc.nvim has to use stdio for communication between it and (neo)vim.
 
 You can use `console.error` to write a string message:
 
@@ -56,22 +54,22 @@ console.error('my error')
 ```
 The message will be echoed in Vim. However, this method is quite limited.
 
-## Use logger module
+## Use the logger module
 
 Use `:CocOpenLog` to open the log file.
 
-Import the logger module for log purpose:
+Import the logger module for logging:
 
 ``` js
 const logger = require('./util/logger')('workspace')
 ```
-Use the logger to debug any variable, like:
+Use the logger to inspect any variable, for example:
 
 ``` js
 logger.debug('variable:', variable)
 ```
 
-For extension of coc.nvim, usea `logger` object (`log4js.Logger`) through a property of `ExtensionContext`. For example:
+For coc.nvim extensions, use a `logger` object (`log4js.Logger`) from a property of `ExtensionContext`. For example:
 
 ```js
 exports.activate = async (context) => {
@@ -80,10 +78,10 @@ exports.activate = async (context) => {
 }
 ```
 
-If you're using `console.log` in extension, the output will append to the log of coc.nvim.
+If you use `console.log` in an extension, the output will be appended to coc.nvim's log.
 
-The default log level is `info`, so you won't get `debug` or `trace` messages shown in `:CocOpenLog`.
-To change the log level, you need to configure the environment variable `NVIM_COC_LOG_LEVEL`, see
+The default log level is `info`, so `debug` or `trace` messages won't be shown in `:CocOpenLog`.
+To change the log level, configure the `NVIM_COC_LOG_LEVEL` environment variable. See
 `:h :CocOpenLog` for details.
 
 ## Inspect communication between vim and coc.nvim
@@ -93,11 +91,11 @@ Enable the client log by:
 let g:node_client_debug = 1
 let $NODE_CLIENT_LOG_FILE = '/path/to/logfile'
 ```
-In your vimrc, then open the `$NODE_CLIENT_LOG_FILE` in another terminal or use `:call coc#client#open_log()`
-to open the log use current vim session.
+in your vimrc. Then open `$NODE_CLIENT_LOG_FILE` in another terminal, or use `:call coc#client#open_log()`
+to open the log from the current vim session.
 
 
-## Use a NodeJS debugger
+## Use a Node.js debugger
 
 Add:
 ```
@@ -105,21 +103,21 @@ Add:
 ```
 to your `.vimrc`
 
-After restart coc, you will get an error message like this:
+After restarting coc, you will get a message like this:
 ```
 [vim-node-coc]: Debugger listening on ws://127.0.0.1:6045/cd7eea09-c79f-4100-b4a0-bfbb43e94f48
 For help, see: https://nodejs.org/en/docs/inspector
 ```
-it means the debugger protocol is started.
+This means the debugger protocol has started.
 
-Open url `chrome://inspect` in chrome, make sure `Discover network targets` is checked and then click `configure...` button:
+Open `chrome://inspect` in Chrome, make sure `Discover network targets` is checked, and then click the `Configure...` button:
 
 <img width="363" alt="setting up chrome debugger" src="https://user-images.githubusercontent.com/251450/50389401-d1d48280-0764-11e9-941e-c7faa92b8603.png">
 
-then add `127.0.0.1:6045` to the `Target discovery settings`.
+Then add `127.0.0.1:6045` to the `Target discovery settings`.
 
-Checkout remote target section, and then click `inspect` for the NodeJS target:
+Check the remote target section, then click `inspect` for the Node.js target:
 
 <img width="345" alt="screen shot 2018-12-24 at 10 15 52 am" src="https://user-images.githubusercontent.com/251450/50389417-12340080-0765-11e9-85ac-f1529e6d79b9.png">
 
-For more details of debugging, checkout https://nodejs.org/en/docs/guides/debugging-getting-started.
+For more details about debugging, check out https://nodejs.org/en/docs/guides/debugging-getting-started.

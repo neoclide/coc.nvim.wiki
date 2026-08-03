@@ -1,42 +1,42 @@
-Unlike VSCode vim doesn't have workspace support. The solution is resolve workspace folders from opened files.
+Unlike VSCode, vim doesn't have workspace support. The solution is to resolve workspace folders from opened files.
 
 ## Resolve workspace folder
 
-A list of file/folder names is used for resolve workspace folder, the patterns could comes from:
+A list of file/folder names is used to resolve the workspace folder. The patterns can come from:
 
 * `b:coc_root_patterns` variable of current buffer.
 * `rootPatterns` specified for language server used for current buffer.
-* `"workspace.rootPatterns"` settings, which default to `[".git", ".hg", ".projections.json"]`.
+* The `"workspace.rootPatterns"` setting, which defaults to `[".git", ".hg", ".projections.json"]`.
 
 
-The later one have lower priority, which means it's only used when previous patterns failed to match workspace folder.
+The latter has lower priority, which means it's only used when the previous patterns fail to match a workspace folder.
 
-When current cwd contains any of the patterns, it's used as workspace folder of the file, to disable this behavior, use configuration `workspace.workspaceFolderCheckCwd`.
+When the current directory contains any of the patterns, it's used as the workspace folder of the file. To disable this behavior, use the `workspace.workspaceFolderCheckCwd` configuration option.
 
-Workspace folders are resolved from top to bottom, to change this behavior, use configuration `workspace.bottomUpFiletypes`.
+Workspace folders are resolved from top to bottom. To change this behavior, use the `workspace.bottomUpFiletypes` configuration option.
 
-When resolve of workspace folder failed, cwd is used for workspaceFolder, use `"workspace.workspaceFolderFallbackCwd": false` to avoid this behavior.
+When resolving the workspace folder fails, the cwd is used as the workspace folder. Use `"workspace.workspaceFolderFallbackCwd": false` to disable this behavior.
 
-To avoid folders resolved as workspace folder, use `"workspace.ignoredFolders"` configuration, which support expand environment variables and [minimatch](https://github.com/isaacs/minimatch) pattern.
+To prevent folders from being resolved as workspace folders, use the `"workspace.ignoredFolders"` configuration option, which supports environment variable expansion and [minimatch](https://github.com/isaacs/minimatch) patterns.
 
-To configure `rootPatterns` for specified filetype, use autocmd like:
+To configure `rootPatterns` for a specific filetype, use an autocmd like:
 
 ``` vim
 autocmd FileType python let b:coc_root_patterns = ['.git', '.env']
 ``` 
 
-**Note** for performance reason, user's home directory would never considered as workspace folder.
+**Note**: For performance reasons, the user's home directory is never considered as a workspace folder.
 
-**Note** since it works by resolve from files, to enable multiple workspace folders, you **have to** open at least one file of each folders.
+**Note**: Since workspace folders are resolved from opened files, you **have to** open at least one file in each folder to enable multiple workspace folders.
 
 ## Manage workspace folders
 
-Use command `:CocList folders` to open list of workspace folders, `delete` and `edit` actions are supported.
+Use the `:CocList folders` command to open the list of workspace folders; `delete` and `edit` actions are supported.
 
-Use command `:echo coc#util#root_patterns()` to get patterns used for resolve workspace folder of current buffer.
+Use the `:echo coc#util#root_patterns()` command to get the patterns used to resolve the workspace folder of the current buffer.
 
 ## Persist workspace folders
 
-You can make use of vim's session for persist workspace folders.
+You can use vim's session to persist workspace folders.
 
-As global variable `g:WorkspaceFolders` is used to store workspace folders, you need add `set sessionoptions+=globals` to your vimrc if you want to restore workspace folders when session loaded.
+Since the global variable `g:WorkspaceFolders` is used to store workspace folders, you need to add `set sessionoptions+=globals` to your vimrc to restore the workspace folders when a session is loaded.

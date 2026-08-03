@@ -4,7 +4,7 @@
 
 <img width="948" alt="coc" src="https://user-images.githubusercontent.com/18579817/166508592-cc96612f-ca40-409d-9615-7880c790f5ad.png">
 
-Add the following snippet to your `init.vim`, after `notify` extension is loaded and `vim.notify` is pointing to `require("notify")`.
+Add the following snippet to your `init.vim` after the `notify` extension is loaded and `vim.notify` points to `require("notify")`.
 
 ```vim
 lua << EOF
@@ -13,7 +13,7 @@ local coc_status_record = {}
 
 function coc_status_notify(msg, level)
   local notify_opts = { title = "LSP Status", timeout = 500, hide_from_history = true, on_close = reset_coc_status_record }
-  -- if coc_status_record is not {} then add it to notify_opts to key called "replace"
+  -- if coc_status_record is not {} then add it to notify_opts under the key "replace"
   if coc_status_record ~= {} then
     notify_opts["replace"] = coc_status_record.id
   end
@@ -28,7 +28,7 @@ local coc_diag_record = {}
 
 function coc_diag_notify(msg, level)
   local notify_opts = { title = "LSP Diagnostics", timeout = 500, on_close = reset_coc_diag_record }
-  -- if coc_diag_record is not {} then add it to notify_opts to key called "replace"
+  -- if coc_diag_record is not {} then add it to notify_opts under the key "replace"
   if coc_diag_record ~= {} then
     notify_opts["replace"] = coc_diag_record.id
   end
@@ -90,15 +90,15 @@ autocmd User CocStatusChange call s:StatusNotify()
 
 <img width="573" alt="coc-messages" src="https://user-images.githubusercontent.com/18579817/166982575-e3c6bbc4-7cbc-474c-8ea7-77e17ed62c3e.png">
 
-`coc.nvim` uses echo* commands to write variety of messages. In order to intercept those, monkey patching it by utilizing vim's `after` directory (see `:help after-directory`) is one approach. 
+`coc.nvim` uses `echo*` commands to write a variety of messages. One way to intercept them is to monkey-patch these functions using vim's `after` directory (see `:help after-directory`).
 
-First, create `coc/ui.vim` file in the `autoload` after-directory in your vim's runtime path (e.g. `~/.vim/after/autoload`). For instance, place the following content in the file `~/.vim/after/autoload/coc/ui.vim` --
+First, create a `coc/ui.vim` file in the `autoload` after-directory of your vim's runtime path (e.g. `~/.vim/after/autoload`). For instance, place the following content in `~/.vim/after/autoload/coc/ui.vim`:
 
 ```vim
 scriptencoding utf-8
 
 if has("nvim")
-  " overwrite coc#ui#echo_messages function to use notify
+  " overwrite the coc#ui#echo_messages function to use notify
   function! coc#ui#echo_messages(hl, msgs)
     if a:hl !~# 'Error' && (mode() !~# '\v^(i|n)$')
       return
@@ -130,7 +130,7 @@ endif
 
 ```
 
-Next, manually source this file after coc.nvim has initialized. You can modify `s:InitCoc` function from the previous example/section and add the function `coc_notify` --
+Next, manually source this file after coc.nvim has initialized. You can modify the `s:InitCoc` function from the previous section and add the `coc_notify` function:
 
 ```vim
 function! s:InitCoc() abort

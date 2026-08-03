@@ -1,11 +1,11 @@
 ## Use a built-in function
 
-### Coc status (Typescript version and reported issues)
+### coc status (TypeScript version and reported issues)
 Add section `%{coc#status()}` to your `statusline` option.
 
-Function `coc#status()` includes status information of diagnostic of current buffer and all status messages received from extensions.
+The `coc#status()` function includes diagnostic status information of the current buffer and all status messages received from extensions.
 
-### Current Function Symbol
+### Current function symbol
 If you want to display the name of the current enclosing symbol (eg. function name), you can use the `b:coc_current_function` buffer-bound variable.
 
 To update its value automatically (updated on `CursorHold`), you need to set `"coc.preferences.currentFunctionSymbolAutoUpdate": true` in your config. 
@@ -30,7 +30,7 @@ function! StatusDiagnostic() abort
   return join(msgs, ' '). ' ' . get(g:, 'coc_status', '')
 endfunction
 ```
-Then add `%{StatusDiagnostic()}` ` to your 'statusline' option.
+Then add `%{StatusDiagnostic()}` to your `statusline` option.
 
 ## Integration with [eleline.vim](https://github.com/liuchengxu/eleline.vim)
 
@@ -38,7 +38,7 @@ It just works.
 
 ## Integration with [vim-airline](https://github.com/vim-airline/vim-airline)
 
-airline now works out of box.
+airline now works out of the box.
 
 Check out `:h airline-coc` for customization details.
 
