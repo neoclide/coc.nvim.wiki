@@ -1200,9 +1200,8 @@ Or:
 #### [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)
 
 ```bash
-npm install -g oxlint
-# For type-aware linting, currently in alpha
-npm install -g oxlint-tsgolint
+#                       For type-aware linting
+npm install -g oxlint   oxlint-tsgolint
 ```
 ```jsonc
 "languageserver": {
@@ -1213,7 +1212,10 @@ npm install -g oxlint-tsgolint
     "settings": {
       "oxc_language_server": {
         "unusedDisableDirectives": "warn",
-        "typeAware": true
+        "typeAware": true,
+        "rulesCustomization": {
+          "unicorn/no-empty-file": { "severity": "off" }
+        }
       }
     }
   }
