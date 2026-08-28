@@ -32,6 +32,7 @@
 
 * [Supported features](https://cocnvim.com/docs/language-servers#supported-features)
 * [Register custom language servers](https://cocnvim.com/docs/language-servers#register-custom-language-servers)
+* [Language server examples](https://cocnvim.com/docs/language-server-catalog)
 * [Debug language server](https://cocnvim.com/docs/debug-language-server)
 
 ## [Create custom source](https://cocnvim.com/docs/custom-completion-sources)
