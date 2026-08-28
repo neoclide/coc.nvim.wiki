@@ -1,1 +1,1 @@
-Check out https://github.com/neoclide/coc.nvim/blob/master/doc/coc-api.txt for how to create a custom source.
+[Documentation has moved to cocnvim.com.](https://cocnvim.com/docs/custom-completion-sources)
